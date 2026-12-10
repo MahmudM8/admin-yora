@@ -1253,7 +1253,7 @@
     patch.status_note = note && note.trim() ? note.trim() : null;
 
     const { data, error } = await sb.from('orders').update(patch).eq('id', id).eq('status', o.status).select('*');
-    if (error) { toast('Could not update the order', 'error'); return; }
+    if (error) { console.error('Order update failed:', error); toast('Could not update the order: ' + (error.message || 'unknown error'), 'error'); return; }
     if (!data || !data.length) { toast('This order was changed by someone else. Reloading…', 'error'); await loadOrders(); return; }
     Object.assign(o, data[0]);
     toast('Order updated: ' + statusLabel(o.status), 'success');
