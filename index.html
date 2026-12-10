@@ -1057,7 +1057,7 @@
         '<td style="font-weight:600;">' + cust + custPhone + '</td>' +
         '<td style="font-size:12px;color:var(--muted);">' + typeText + '</td>' +
         '<td style="font-weight:700;">' + money(o.total) + '</td>' +
-        '<td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' + (overdue ? ' <span class="badge red">Overdue</span>' : '') + '</td>' +
+        '<td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' + (overdue ? ' <span class="badge red">Overdue</span>' : '') + ((o.payment_status === 'SUCCESSFUL' && ['cancelled','expired'].includes(o.status)) ? ' <span class="badge red">Paid, refund?</span>' : '') + '</td>' +
         '<td style="font-size:12px;color:var(--muted);">' + timeAgo(o.created_at) + '</td></tr>';
     }).join('');
   }
@@ -1185,6 +1185,7 @@
       h += '<div class="od-sec"><div class="od-title">Payment deadline</div><div style="font-size:13px;' + (late ? 'color:var(--red);font-weight:700;' : '') + '">' +
         new Date(o.payment_deadline).toLocaleString('en-NG') + (late ? ' — passed' : '') + '</div></div>';
     }
+    if (['cancelled', 'expired'].includes(o.status) && o.payment_status === 'SUCCESSFUL') h += '<div class="od-sec"><div style="background:#FDECEA;color:#C0392B;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.5;">⚠️ The customer has PAID for this order, but it is ' + esc(o.status) + '. Refund them or reinstate the order.' + (o.status_note ? '<br><span style="font-weight:400;">' + esc(o.status_note) + '</span>' : '') + '</div></div>';
     if (o.status === 'cancelled' && o.status_note) h += '<div class="od-sec"><div class="od-title">Reason</div><div style="font-size:13px;">' + esc(o.status_note) + '</div></div>';
 
     h += '<div class="od-sec"><div class="od-title">History</div><div id="orderHistory" style="font-size:12px;color:var(--muted);">Loading…</div></div>';
