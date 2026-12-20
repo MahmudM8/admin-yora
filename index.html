@@ -457,6 +457,7 @@
       <div class="form-section-title">Status</div>
       <div class="toggle-row"><div><div class="toggle-label">✅ Approved</div><div class="toggle-sub">Visible to customers</div></div><label class="toggle"><input type="checkbox" id="bizApproved" checked><span class="toggle-slider"></span></label></div>
       <div class="toggle-row"><div><div class="toggle-label">🟢 Open now</div><div class="toggle-sub">Override: mark as currently open</div></div><label class="toggle"><input type="checkbox" id="bizIsOpen" checked><span class="toggle-slider"></span></label></div>
+      <div class="toggle-row"><div><div class="toggle-label">💳 Online ordering &amp; payment</div><div class="toggle-sub">ON: customers order and pay online through Yora (Yora collects the money). OFF: orders go through WhatsApp and the shop collects payment.</div></div><label class="toggle"><input type="checkbox" id="bizOnlinePay"><span class="toggle-slider"></span></label></div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('bizModal')">Cancel</button>
@@ -665,14 +666,30 @@
         '<div><div style="font-weight:600;">'+escapeHtml(b.name)+'</div><div style="font-size:11px;color:var(--muted);">'+(b.address||'—')+'</div></div></div></td>'+
         '<td><span class="badge '+getCatBadge(b.category)+'">'+b.category+subcatLabel+'</span></td>'+
         '<td style="font-size:12px;color:var(--muted);">'+(b.whatsapp_number||'—')+'</td>'+
-        '<td><span class="badge '+(b.is_approved?'green':'gray')+'">'+(b.is_approved?'✓ Approved':'Pending')+'</span></td>'+
+        '<td><span class="badge '+(b.is_approved?'green':'gray')+'">'+(b.is_approved?'✓ Approved':'Pending')+'</span> <span class="badge '+(b.online_payments_enabled?'blue':'gray')+'">'+(b.online_payments_enabled?'💳 Online pay':'💬 WhatsApp')+'</span></td>'+
         '<td style="font-size:12px;">'+opts+'</td>'+
         '<td><div class="actions-cell">'+
           (!b.is_approved?'<button class="action-btn approve" onclick="approveBusiness(\''+b.id+'\')">Approve</button>':'')+
+          '<button class="action-btn" onclick="toggleOnlinePay(\''+b.id+'\')">'+(b.online_payments_enabled?'Switch to WhatsApp':'Switch to online')+'</button>'+
           '<button class="action-btn" onclick="openEditBusiness(\''+b.id+'\')">Edit</button>'+
           '<button class="action-btn danger" onclick="deleteBusiness(\''+b.id+'\',\''+escapeHtml(b.name).replace(/'/g,"\\'")+'\')" >Delete</button>'+
         '</div></td></tr>';
     }).join('');
+  }
+
+  async function toggleOnlinePay(id) {
+    const b = allBiz.find(x => String(x.id) === String(id));
+    if (!b) return;
+    const turningOn = !b.online_payments_enabled;
+    const msg = turningOn
+      ? 'Switch "' + b.name + '" to ONLINE ordering and payment?\n\nCustomers will place orders on the website and pay online through Yora. Yora collects the money, so only do this if the business has agreed to be paid by Yora.'
+      : 'Switch "' + b.name + '" back to WHATSAPP orders?\n\nCustomers will send their order on WhatsApp and the business collects payment directly.';
+    if (!confirm(msg)) return;
+    const { data, error } = await sb.from('businesses').update({ online_payments_enabled: turningOn }).eq('id', id).select('id');
+    if (error || !data || !data.length) { toast('Could not update: ' + (error ? error.message : 'not allowed'), 'error'); return; }
+    b.online_payments_enabled = turningOn;
+    toast(turningOn ? 'Online payments ON for ' + b.name : 'Back to WhatsApp for ' + b.name, 'success');
+    filterBusinesses();
   }
 
   function filterBusinesses() {
@@ -701,6 +718,7 @@
     document.getElementById('bizCloseTime').value  = '22:00';
     document.getElementById('bizApproved').checked = true;
     document.getElementById('bizIsOpen').checked   = true;
+    document.getElementById('bizOnlinePay').checked = false;
     document.getElementById('bizOffersDelivery').checked = true;
     document.getElementById('bizOffersPickup').checked   = true;
     document.getElementById('bizReservationsEnabled').checked = false;
@@ -729,6 +747,7 @@
     document.getElementById('bizCloseTime').value   = biz.closing_time?.slice(0,5)||'22:00';
     document.getElementById('bizApproved').checked  = biz.is_approved!==false;
     document.getElementById('bizIsOpen').checked    = biz.is_open!==false;
+    document.getElementById('bizOnlinePay').checked = !!biz.online_payments_enabled;
     document.getElementById('bizOffersDelivery').checked = biz.offers_delivery!==false;
     document.getElementById('bizOffersPickup').checked   = biz.offers_pickup!==false;
     document.getElementById('bizReservationsEnabled').checked = biz.reservations_enabled||false;
@@ -778,6 +797,7 @@
       closing_time:     document.getElementById('bizCloseTime').value||null,
       is_approved:      document.getElementById('bizApproved').checked,
       is_open:          document.getElementById('bizIsOpen').checked,
+      online_payments_enabled: document.getElementById('bizOnlinePay').checked,
       offers_delivery:  document.getElementById('bizOffersDelivery').checked,
       offers_pickup:    document.getElementById('bizOffersPickup').checked,
       reservations_enabled: document.getElementById('bizReservationsEnabled').checked,
@@ -980,7 +1000,7 @@
   const money = n => '₦' + Number(n || 0).toLocaleString();
 
   function statusInfo(o) {
-    if (!o.order_type) return { label: 'WhatsApp order', cls: 'gray' };
+    if (!o.order_type || o.payment_channel === 'whatsapp') return { label: 'WhatsApp order', cls: 'gray' };
     return ORDER_STATUS[o.status] || { label: String(o.status || '—'), cls: 'gray' };
   }
   function statusLabel(s) { return (ORDER_STATUS[s] && ORDER_STATUS[s].label) || String(s || '—'); }
@@ -1002,7 +1022,7 @@
   }
 
   function orderMatchesFilter(o, f) {
-    const legacy = !o.order_type;
+    const legacy = !o.order_type || o.payment_channel === 'whatsapp';
     switch (f) {
       case 'needs':            return !legacy && o.status === 'pending';
       case 'awaiting_payment': return !legacy && (o.status === 'awaiting_payment' || o.status === 'payment_processing');
@@ -1015,7 +1035,7 @@
   }
 
   function updateOrdersBadge() {
-    const n = allOrders.filter(o => o.order_type && o.status === 'pending').length;
+    const n = allOrders.filter(o => o.order_type && o.payment_channel !== 'whatsapp' && o.status === 'pending').length;
     const b = document.getElementById('ordersBadge');
     if (!b) return;
     b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
@@ -1079,7 +1099,7 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, payload => {
         if (payload.eventType === 'INSERT') {
           if (!allOrders.some(x => x.id === payload.new.id)) allOrders.unshift(payload.new);
-          if (payload.new.order_type) { toast('🔔 New order ' + (payload.new.order_number || ''), 'success'); orderBeep(); }
+          if (payload.new.order_type && payload.new.payment_channel !== 'whatsapp') { toast('🔔 New order ' + (payload.new.order_number || ''), 'success'); orderBeep(); }
         } else if (payload.eventType === 'UPDATE') {
           const i = allOrders.findIndex(x => x.id === payload.new.id);
           if (i > -1) Object.assign(allOrders[i], payload.new); else allOrders.unshift(payload.new);
@@ -1106,13 +1126,13 @@
   function closeOrderModal() { viewingOrderId = null; closeModal('orderModal'); }
 
   function orderActions(o) {
-    if (!o.order_type || !ORDER_STATUS[o.status]) return [];
+    if (!o.order_type || o.payment_channel === 'whatsapp' || !ORDER_STATUS[o.status]) return [];
     const a = [];
     switch (o.status) {
-      case 'pending':            a.push({ k: 'confirm',  label: '✓ Confirm order', primary: true }, { k: 'reject', label: 'Reject order', danger: true }); break;
+      case 'pending':            a.push({ k: 'confirm',  label: o.order_type === 'dispatch' ? '✓ Confirm & set price' : '✓ Confirm order', primary: true }, { k: 'reject', label: 'Reject order', danger: true }); break;
       case 'awaiting_payment':   a.push({ k: 'markpaid', label: 'Mark as paid (manual)', primary: true }, { k: 'expire', label: 'Mark expired' }); break;
       case 'payment_processing': a.push({ k: 'markpaid', label: 'Mark as paid (manual)', primary: true }); break;
-      case 'paid':               a.push({ k: 'preparing', label: 'Start preparing', primary: true }); break;
+      case 'paid':               a.push(o.order_type === 'dispatch' ? { k: 'rider', label: 'Assign rider', primary: true } : { k: 'preparing', label: 'Start preparing', primary: true }); break;
       case 'preparing':          a.push({ k: 'ready', label: 'Mark ready', primary: true }); break;
       case 'ready_for_pickup':
         if (o.order_type === 'delivery') a.push({ k: 'rider', label: 'Assign rider', primary: true });
@@ -1145,7 +1165,7 @@
 
     let h = '<div class="od-sec" style="display:flex;gap:8px;flex-wrap:wrap;">' +
       '<span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' +
-      (o.order_type ? '<span class="badge gray">Payment: ' + esc(o.payment_status || '—') + '</span><span class="badge gray">' + esc(o.order_type) + '</span>' : '') +
+      (o.order_type ? '<span class="badge gray">' + (o.payment_channel === 'whatsapp' ? 'Shop collects payment (WhatsApp)' : 'Payment: ' + esc(o.payment_status || '—')) + '</span><span class="badge gray">' + esc(o.order_type) + '</span>' : '') +
       '</div>';
 
     h += '<div class="od-sec"><div class="od-title">Vendor</div>' +
@@ -1168,7 +1188,11 @@
         (o.rider_name ? row('Rider', esc(o.rider_name) + (o.rider_phone ? ' (' + esc(o.rider_phone) + ')' : '')) : '') +
         '</div>';
     } else if (o.address) {
-      h += '<div class="od-sec"><div class="od-title">Details</div>' + row(o.order_type === 'reservation' ? 'Reservation' : 'Pickup', esc(o.address)) + '</div>';
+      h += '<div class="od-sec"><div class="od-title">Details</div>' +
+        row(o.order_type === 'reservation' ? 'Reservation' : (o.order_type === 'dispatch' ? 'Drop-off address' : 'Pickup'), esc(o.address)) +
+        (o.order_type === 'dispatch' && (o.recipient_name || o.recipient_phone) ? row('Receiver', esc(o.recipient_name || '—') + (o.recipient_phone ? ' (' + esc(o.recipient_phone) + ')' : '')) : '') +
+        (o.rider_name ? row('Rider', esc(o.rider_name) + (o.rider_phone ? ' (' + esc(o.rider_phone) + ')' : '')) : '') +
+        '</div>';
     }
 
     if (o.notes) h += '<div class="od-sec"><div class="od-title">Customer notes</div><div style="font-size:13px;line-height:1.5;">' + esc(o.notes) + '</div></div>';
@@ -1219,6 +1243,14 @@
     switch (key) {
       case 'confirm':
         patch = { status: 'awaiting_payment', confirmed_at: now.toISOString(), payment_deadline: new Date(now.getTime() + paymentWindowMin * 60000).toISOString() };
+        if (o.order_type === 'dispatch') {
+          const q = prompt('Delivery price agreed with ' + (o.business_name || 'the dispatch company') + ' (₦):');
+          if (q === null) return;
+          const price = Number(String(q).replace(/[^0-9.]/g, ''));
+          if (!(price > 0)) { toast('Enter a valid price', 'error'); return; }
+          patch.delivery_fee = price;
+          patch.total = Number(o.service_fee || 0) + price;
+        }
         break;
       case 'reject':
         note = prompt('Reason for rejecting this order (e.g. item not available):', 'Item not available');
