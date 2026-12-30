@@ -17,14 +17,13 @@
     --green: #1A6B3C; --green-light: #E8F5EE;
     --red: #C0392B; --red-light: #FDECEA;
     --blue: #1A4A8A; --blue-light: #EBF2FF;
+    --purple: #6B21A8; --purple-light: #F3E8FF; --purple-dark: #4C1D95;
     --border: rgba(26,18,8,0.1);
     --sidebar-w: 240px;
     --font-display: 'Fraunces', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
   }
   html, body { font-family: var(--font-body); background: var(--cream); color: var(--dark); min-height: 100vh; }
-
-  /* PAGE LOADER */
   .page-loader { position: fixed; inset: 0; background: var(--cream); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.3s; }
   .page-loader.hide { opacity: 0; pointer-events: none; }
   .loader-logo { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--dark); text-align: center; margin-bottom: 16px; }
@@ -32,26 +31,14 @@
   .loader-sub { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 20px; }
   .loader-spin { width: 28px; height: 28px; border: 3px solid rgba(232,131,10,0.2); border-top-color: var(--saffron); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ACCESS DENIED */
   .access-denied { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 40px; }
   .access-denied.show { display: flex; }
   .ad-icon { font-size: 56px; margin-bottom: 16px; }
   .ad-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
   .ad-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
   .ad-btn { background: var(--dark); color: white; border: none; border-radius: 50px; font-family: var(--font-body); font-size: 14px; font-weight: 600; padding: 12px 28px; cursor: pointer; text-decoration: none; display: inline-block; }
-
-  /* LAYOUT */
   .app { display: flex; min-height: 100vh; }
-
-  /* SIDEBAR */
-  .sidebar {
-    width: var(--sidebar-w); background: var(--dark); flex-shrink: 0;
-    display: flex; flex-direction: column;
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
-    transition: transform 0.3s;
-  }
-  /* FIX: Mobile sidebar hidden by default */
+  .sidebar { width: var(--sidebar-w); background: var(--dark); flex-shrink: 0; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; transition: transform 0.3s; }
   .sidebar-logo { padding: 24px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; }
   .sidebar-logo a { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--white); text-decoration: none; }
   .sidebar-logo a span { color: var(--saffron); }
@@ -60,13 +47,7 @@
   .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
   .nav-section-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 1px; padding: 0 8px; margin-bottom: 6px; margin-top: 16px; }
   .nav-section-label:first-child { margin-top: 0; }
-  .nav-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 10px;
-    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55);
-    cursor: pointer; transition: all 0.2s; margin-bottom: 2px;
-    border: none; background: none; width: 100%; text-align: left; font-family: var(--font-body);
-  }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55); cursor: pointer; transition: all 0.2s; margin-bottom: 2px; border: none; background: none; width: 100%; text-align: left; font-family: var(--font-body); }
   .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.9); }
   .nav-item.active { background: rgba(232,131,10,0.2); color: var(--saffron); font-weight: 700; }
   .nav-item .nav-icon { font-size: 18px; width: 22px; flex-shrink: 0; }
@@ -74,15 +55,11 @@
   .sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.08); }
   .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; }
   .sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--saffron); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
-  .sidebar-user-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); }
+  .sidebar-user-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sidebar-user-role { font-size: 11px; color: rgba(255,255,255,0.35); }
   .signout-btn { width: 100%; margin-top: 8px; padding: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.45); cursor: pointer; transition: all 0.2s; }
   .signout-btn:hover { background: rgba(192,57,43,0.2); color: #FF8070; border-color: rgba(192,57,43,0.3); }
-
-  /* MAIN */
   .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
-
-  /* TOP BAR - FIX: Added menu toggle button */
   .topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; position: sticky; top: 0; z-index: 50; gap: 12px; }
   .menu-toggle { display: none; background: var(--cream); border: 1px solid var(--border); border-radius: 8px; width: 36px; height: 36px; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0; }
   .menu-toggle:hover { background: var(--saffron-light); border-color: var(--saffron); }
@@ -90,70 +67,68 @@
   .topbar-actions { display: flex; align-items: center; gap: 10px; }
   .btn-primary { background: var(--saffron); color: white; border: none; border-radius: 10px; font-family: var(--font-body); font-size: 13px; font-weight: 700; padding: 9px 18px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
   .btn-primary:hover { background: var(--saffron-dark); transform: translateY(-1px); }
-
-  /* CONTENT */
   .content { padding: 28px 32px; flex: 1; }
-
-  /* PANELS */
   .panel { display: none; }
   .panel.active { display: block; }
-
-  /* STATS ROW */
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px; }
   .stat-card { background: var(--white); border-radius: 14px; padding: 20px; border: 1px solid var(--border); }
   .stat-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
   .stat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
   .stat-icon.orange { background: var(--saffron-light); }
   .stat-icon.green  { background: var(--green-light); }
-  .stat-icon.red    { background: var(--red-light); }
   .stat-icon.blue   { background: var(--blue-light); }
+  .stat-icon.purple { background: var(--purple-light); }
   .stat-num { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--dark); line-height: 1; }
   .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .stat-change { font-size: 11px; font-weight: 600; }
-  .stat-change.up { color: var(--green); }
-
-  /* TABLE CARD */
   .table-card { background: var(--white); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
   .table-card-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .table-card-title { font-size: 15px; font-weight: 700; color: var(--dark); }
-  .search-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--cream); border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 12px; min-width: 200px; transition: border-color 0.2s; }
+  .search-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--cream); border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 12px; min-width: 180px; transition: border-color 0.2s; }
   .search-input-wrap:focus-within { border-color: var(--saffron); }
   .search-input-wrap input { border: none; background: transparent; outline: none; font-family: var(--font-body); font-size: 13px; color: var(--dark); min-width: 0; flex: 1; }
   .search-input-wrap input::placeholder { color: var(--muted); }
-  .filter-select { padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--cream); font-family: var(--font-body); font-size: 13px; color: var(--mid); outline: none; cursor: pointer; }
+  .filter-select { padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--cream); font-family: var(--font-body); font-size: 13px; color: var(--mid); outline: none; cursor: pointer; }
   .filter-select:focus { border-color: var(--saffron); }
-
-  table { width: 100%; border-collapse: collapse; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; min-width: 500px; }
   thead tr { background: var(--cream); }
   th { text-align: left; padding: 11px 16px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
   td { padding: 13px 16px; font-size: 13px; color: var(--dark); border-bottom: 1px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(251,246,239,0.6); }
-
   .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 50px; }
   .badge.green  { background: var(--green-light); color: var(--green); }
   .badge.red    { background: var(--red-light);   color: var(--red); }
   .badge.orange { background: var(--saffron-light); color: var(--saffron-dark); }
   .badge.blue   { background: var(--blue-light);  color: var(--blue); }
+  .badge.purple { background: var(--purple-light); color: var(--purple); }
   .badge.gray   { background: rgba(26,18,8,0.06); color: var(--muted); }
-
   .biz-cell { display: flex; align-items: center; gap: 10px; }
-  .biz-emoji-sm { width: 36px; height: 36px; border-radius: 9px; background: var(--saffron-light); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-
-  .action-btn { padding: 5px 12px; border-radius: 7px; font-family: var(--font-body); font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: transparent; color: var(--mid); transition: all 0.15s; }
+  .biz-emoji-sm { width: 36px; height: 36px; border-radius: 9px; background: var(--saffron-light); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; overflow: hidden; }
+  .biz-emoji-sm img { width: 100%; height: 100%; object-fit: cover; }
+  .action-btn { padding: 5px 12px; border-radius: 7px; font-family: var(--font-body); font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: transparent; color: var(--mid); transition: all 0.15s; white-space: nowrap; }
   .action-btn:hover { border-color: var(--saffron); color: var(--saffron); background: var(--saffron-light); }
   .action-btn.danger:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
   .action-btn.approve { border-color: var(--green); color: var(--green); background: var(--green-light); }
   .action-btn.approve:hover { background: var(--green); color: white; }
-
-  .actions-cell { display: flex; gap: 6px; }
-
+  .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
   .empty-row td { text-align: center; padding: 48px; color: var(--muted); font-size: 14px; }
-
-  /* MODAL */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(26,18,8,0.5); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(3px); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(26,18,8,0.5); z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); }
   .modal-overlay.open { display: flex; }
-  .modal { background: var(--white); border-radius: 20px; width: 100%; max-width: 540px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(26,18,8,0.2); animation: modalIn 0.25s ease; }
+  .zone-vertex { background: #E8830A; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  .zone-label { background: transparent; border: none; box-shadow: none; font-size: 11px; font-weight: 700; color: #555; }
+  .zone-label::before { display: none; }
+  .od-sec { margin-bottom: 18px; }
+  .od-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .od-row { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .od-row:last-child { border-bottom: none; }
+  .od-row span:first-child { color: var(--muted); flex-shrink: 0; }
+  .od-row span:last-child { text-align: right; font-weight: 600; word-break: break-word; }
+  .od-hist-row { display: flex; gap: 12px; font-size: 12px; padding: 4px 0; color: var(--muted); }
+  .od-hist-row b { color: var(--dark); }
+  .od-link { color: var(--saffron-dark); font-weight: 700; text-decoration: none; }
+  .od-link:hover { text-decoration: underline; }
+  .modal { background: var(--white); border-radius: 20px; width: 100%; max-width: 600px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(26,18,8,0.2); animation: modalIn 0.25s ease; }
   @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
   .modal-header { padding: 22px 24px 0; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
   .modal-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--dark); }
@@ -167,27 +142,19 @@
   .btn-save:hover { background: var(--saffron-dark); }
   .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-save .btn-spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
-
-  /* FORM */
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .form-grid.single { grid-template-columns: 1fr; }
   .form-field { display: flex; flex-direction: column; gap: 5px; }
   .form-field.span2 { grid-column: span 2; }
   .form-label { font-size: 12px; font-weight: 700; color: var(--dark); }
-  .form-input, .form-select, .form-textarea {
-    padding: 10px 13px; border-radius: 10px; border: 1.5px solid var(--border);
-    background: var(--cream); font-family: var(--font-body); font-size: 14px;
-    color: var(--dark); outline: none; transition: border-color 0.2s;
-  }
+  .form-input, .form-select, .form-textarea { padding: 10px 13px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--cream); font-family: var(--font-body); font-size: 14px; color: var(--dark); outline: none; transition: border-color 0.2s; }
   .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--saffron); background: var(--white); }
-  .form-input.error, .form-select.error { border-color: var(--red); }
+  .form-input.error { border-color: var(--red); }
   .form-textarea { resize: vertical; min-height: 72px; }
   .form-hint { font-size: 11px; color: var(--muted); }
   .form-section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
   .form-section-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
-
-  /* TOGGLE */
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .toggle-row:last-child { border-bottom: none; }
   .toggle-label { font-size: 13px; font-weight: 600; color: var(--dark); }
   .toggle-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
   .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
@@ -196,43 +163,26 @@
   .toggle-slider::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s; }
   .toggle input:checked + .toggle-slider { background: var(--saffron); }
   .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
-
-  /* TOAST */
   .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--dark); color: white; padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 500; z-index: 1000; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
   .toast.show { opacity: 1; }
   .toast.success { background: var(--green); }
   .toast.error   { background: var(--red); }
-
-  /* FIX: RESPONSIVE - MOBILE SIDEBAR */
-  .sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 99;
-    display: none;
-    backdrop-filter: blur(2px);
-  }
-  .sidebar-overlay.show {
-    display: block;
-  }
-  
-  @media (max-width: 900px) {
-    .sidebar { transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); }
-    .main { margin-left: 0; }
-    .stats-row { grid-template-columns: 1fr 1fr; }
-    .content { padding: 20px 16px; }
-    .topbar { padding: 0 16px; }
-    .menu-toggle { display: flex; }
-  }
-  @media (max-width: 600px) {
-    .stats-row { grid-template-columns: 1fr 1fr; }
-    .form-grid { grid-template-columns: 1fr; }
-    .form-field.span2 { grid-column: span 1; }
-    .toast { white-space: normal; text-align: center; width: 90%; left: 5%; transform: none; }
-  }
-
-  /* ADMIN LOGIN SCREEN */
+  .img-upload-wrap { border: 2px dashed var(--border); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+  .img-upload-wrap:hover { border-color: var(--saffron); background: var(--saffron-light); }
+  .img-upload-wrap.has-image { border-color: var(--green); background: var(--green-light); }
+  .img-upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .img-upload-icon { font-size: 28px; margin-bottom: 6px; }
+  .img-upload-label { font-size: 13px; font-weight: 600; color: var(--mid); }
+  .img-upload-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .img-preview { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
+  .img-preview.show { display: block; }
+  .img-remove-btn { margin-top: 8px; font-size: 12px; color: var(--red); background: none; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 600; display: none; }
+  .img-remove-btn.show { display: inline-block; }
+  .img-uploading { font-size: 12px; color: var(--saffron-dark); font-weight: 600; margin-top: 6px; display: none; }
+  .img-uploading.show { display: block; }
+  .info-box { background: var(--blue-light); border-radius: 10px; padding: 12px 16px; font-size: 12px; color: var(--blue); line-height: 1.5; margin-bottom: 12px; }
+  .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99; display: none; backdrop-filter: blur(2px); }
+  .sidebar-overlay.show { display: block; }
   .admin-login-screen { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; background: var(--dark); }
   .admin-login-screen.show { display: flex; }
   .admin-login-card { background: var(--white); border-radius: 24px; padding: 48px 44px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
@@ -249,29 +199,31 @@
   .admin-login-btn { width: 100%; padding: 14px; background: var(--saffron); color: white; border: none; border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 4px; }
   .admin-login-btn:hover { background: var(--saffron-dark); transform: translateY(-1px); }
   .admin-login-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-  /* IMAGE UPLOAD */
-  .img-upload-wrap { border: 2px dashed var(--border); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
-  .img-upload-wrap:hover { border-color: var(--saffron); background: var(--saffron-light); }
-  .img-upload-wrap.has-image { border-color: var(--green); background: var(--green-light); }
-  .img-upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-  .img-upload-icon { font-size: 28px; margin-bottom: 6px; }
-  .img-upload-label { font-size: 13px; font-weight: 600; color: var(--mid); }
-  .img-upload-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .img-preview { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
-  .img-preview.show { display: block; }
-  .img-remove-btn { margin-top: 8px; font-size: 12px; color: var(--red); background: none; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 600; display: none; }
-  .img-remove-btn.show { display: inline-block; }
-  .img-uploading { font-size: 12px; color: var(--saffron-dark); font-weight: 600; margin-top: 6px; display: none; }
-  .img-uploading.show { display: block; }
+  @media (max-width: 1024px) { .stats-row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: 8px 0 32px rgba(26,18,8,0.25); }
+    .main { margin-left: 0; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .content { padding: 20px 16px; }
+    .topbar { padding: 0 16px; }
+    .menu-toggle { display: flex; }
+    .modal { max-width: 95vw; }
+  }
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.span2 { grid-column: span 1; }
+    .toast { white-space: normal; text-align: center; width: 90%; left: 5%; transform: none; }
+    .table-card-header { flex-direction: column; align-items: stretch; }
+    .admin-login-card { padding: 32px 24px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
-<!-- ADMIN LOGIN SCREEN -->
 <div class="admin-login-screen" id="adminLoginScreen">
   <div class="admin-login-card">
     <div class="admin-login-logo">Yora<span>.</span></div>
@@ -279,19 +231,12 @@
     <div class="admin-login-title">Sign in to dashboard</div>
     <p class="admin-login-sub">Only authorised administrators can access this page.</p>
     <div class="admin-login-error" id="adminLoginError"></div>
-    <div class="admin-field">
-      <label for="adminEmail">Email address</label>
-      <input type="email" id="adminEmail" placeholder="your@email.com" autocomplete="email">
-    </div>
-    <div class="admin-field">
-      <label for="adminPassword">Password</label>
-      <input type="password" id="adminPassword" placeholder="Your password" autocomplete="current-password">
-    </div>
+    <div class="admin-field"><label for="adminEmail">Email address</label><input type="email" id="adminEmail" placeholder="your@email.com" autocomplete="email"></div>
+    <div class="admin-field"><label for="adminPassword">Password</label><input type="password" id="adminPassword" placeholder="Your password" autocomplete="current-password"></div>
     <button class="admin-login-btn" id="adminLoginBtn" onclick="handleAdminLogin()">Sign in</button>
   </div>
 </div>
 
-<!-- LOADER -->
 <div class="page-loader" id="pageLoader">
   <div>
     <div class="loader-logo">Yora<span>.</span></div>
@@ -300,7 +245,6 @@
   </div>
 </div>
 
-<!-- ACCESS DENIED -->
 <div class="access-denied" id="accessDenied">
   <div class="ad-icon">🔒</div>
   <div class="ad-title">Access denied</div>
@@ -308,44 +252,29 @@
   <a href="index.html" class="ad-btn">Back to Yora</a>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- APP -->
 <div class="app" id="app" style="display:none;">
-
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <a href="index.html">Yora<span>.</span></a>
-      <span class="admin-tag">ADMIN</span>
+      <div><a href="index.html">Yora<span>.</span></a><span class="admin-tag">ADMIN</span></div>
       <button class="close-sidebar-btn" onclick="closeSidebar()">✕</button>
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section-label">Overview</div>
-      <button class="nav-item active" data-panel="overview" onclick="switchPanel('overview', this)">
-        <span class="nav-icon">📊</span> Dashboard
-      </button>
+      <button class="nav-item active" onclick="switchPanel('overview',this)"><span class="nav-icon">📊</span> Dashboard</button>
       <div class="nav-section-label">Manage</div>
-      <button class="nav-item" data-panel="businesses" onclick="switchPanel('businesses', this)">
-        <span class="nav-icon">🏪</span> Businesses
-        <span class="nav-badge" id="pendingBadge" style="display:none;"></span>
-      </button>
-      <button class="nav-item" data-panel="products" onclick="switchPanel('products', this)">
-        <span class="nav-icon">🍛</span> Products
-      </button>
+      <button class="nav-item" onclick="switchPanel('businesses',this)"><span class="nav-icon">🏪</span> Businesses<span class="nav-badge" id="pendingBadge" style="display:none;"></span></button>
+      <button class="nav-item" onclick="switchPanel('products',this)"><span class="nav-icon">🍛</span> Products</button>
+      <button class="nav-item" onclick="switchPanel('zones',this)"><span class="nav-icon">🗺️</span> Delivery zones</button>
       <div class="nav-section-label">Activity</div>
-      <button class="nav-item" data-panel="orders" onclick="switchPanel('orders', this)">
-        <span class="nav-icon">📦</span> Orders
-      </button>
-      <button class="nav-item" data-panel="customers" onclick="switchPanel('customers', this)">
-        <span class="nav-icon">👥</span> Customers
-      </button>
+      <button class="nav-item" onclick="switchPanel('orders',this)"><span class="nav-icon">📦</span> Orders<span class="nav-badge" id="ordersBadge" style="display:none;"></span></button>
+      <button class="nav-item" onclick="switchPanel('customers',this)"><span class="nav-icon">👥</span> Customers</button>
     </nav>
     <div class="sidebar-footer">
       <div class="sidebar-user">
         <div class="sidebar-avatar" id="sidebarInitial">?</div>
-        <div>
+        <div style="min-width:0;">
           <div class="sidebar-user-name" id="sidebarName">Loading…</div>
           <div class="sidebar-user-role">Administrator</div>
         </div>
@@ -354,65 +283,41 @@
     </div>
   </aside>
 
-  <!-- MAIN -->
   <div class="main">
     <div class="topbar">
       <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
       <div class="topbar-title" id="topbarTitle">Dashboard</div>
       <div class="topbar-actions" id="topbarActions"></div>
     </div>
-
     <div class="content">
-      <!-- ── OVERVIEW ── -->
+
+      <!-- OVERVIEW -->
       <div class="panel active" id="panel-overview">
         <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-card-top"><div class="stat-icon orange">🏪</div></div>
-            <div class="stat-num" id="ovBiz">—</div>
-            <div class="stat-label">Total businesses</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-top"><div class="stat-icon green">✅</div></div>
-            <div class="stat-num" id="ovApproved">—</div>
-            <div class="stat-label">Approved</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-top"><div class="stat-icon blue">📦</div></div>
-            <div class="stat-num" id="ovOrders">—</div>
-            <div class="stat-label">Total orders</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-top"><div class="stat-icon orange">👥</div></div>
-            <div class="stat-num" id="ovCustomers">—</div>
-            <div class="stat-label">Customers</div>
-          </div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon orange">🏪</div></div><div class="stat-num" id="ovBiz">—</div><div class="stat-label">Total businesses</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green">✅</div></div><div class="stat-num" id="ovApproved">—</div><div class="stat-label">Approved</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon blue">📦</div></div><div class="stat-num" id="ovOrders">—</div><div class="stat-label">Total orders</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon purple">🛍️</div></div><div class="stat-num" id="ovStores">—</div><div class="stat-label">Stores</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon orange">👥</div></div><div class="stat-num" id="ovCustomers">—</div><div class="stat-label">Customers</div></div>
         </div>
-
         <div class="table-card">
-          <div class="table-card-header">
-            <div class="table-card-title">Recent orders</div>
-          </div>
-          <table>
-            <thead><tr><th>Customer</th><th>Business</th><th>Category</th><th>Total</th><th>Date</th></tr></thead>
-            <tbody id="recentOrdersBody"></tbody>
-          </table>
+          <div class="table-card-header"><div class="table-card-title">Recent orders</div></div>
+          <div class="table-scroll"><table><thead><tr><th>Business</th><th>Category</th><th>Total</th><th>Date</th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div>
         </div>
       </div>
 
-      <!-- ── BUSINESSES ── -->
+      <!-- BUSINESSES -->
       <div class="panel" id="panel-businesses">
         <div class="table-card">
           <div class="table-card-header">
             <div class="table-card-title">All businesses</div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <div class="search-input-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="bizSearch" placeholder="Search businesses…" oninput="filterBusinesses()">
-              </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="search-input-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="bizSearch" placeholder="Search…" oninput="filterBusinesses()"></div>
               <select class="filter-select" id="bizCategoryFilter" onchange="filterBusinesses()">
                 <option value="all">All categories</option>
                 <option value="restaurant">Restaurants</option>
                 <option value="pharmacy">Pharmacies</option>
+                <option value="store">Stores</option>
                 <option value="delivery">Delivery</option>
               </select>
               <select class="filter-select" id="bizStatusFilter" onchange="filterBusinesses()">
@@ -422,64 +327,67 @@
               </select>
             </div>
           </div>
-          <table>
-            <thead><tr><th>Business</th><th>Category</th><th>WhatsApp</th><th>Status</th><th>Rating</th><th>Actions</th></tr></thead>
-            <tbody id="bizTableBody"></tbody>
-          </table>
+          <div class="table-scroll"><table><thead><tr><th>Business</th><th>Category</th><th>WhatsApp</th><th>Status</th><th>Options</th><th>Actions</th></tr></thead><tbody id="bizTableBody"></tbody></table></div>
         </div>
       </div>
 
-      <!-- ── PRODUCTS ── -->
+      <!-- PRODUCTS -->
       <div class="panel" id="panel-products">
         <div class="table-card">
           <div class="table-card-header">
             <div class="table-card-title">All products</div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <div class="search-input-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="prodSearch" placeholder="Search products…" oninput="filterProducts()">
-              </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="search-input-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="prodSearch" placeholder="Search products…" oninput="filterProducts()"></div>
               <select class="filter-select" id="prodCatFilter" onchange="filterProducts()">
                 <option value="all">All categories</option>
                 <option value="restaurant">Restaurants</option>
                 <option value="pharmacy">Pharmacies</option>
+                <option value="store">Stores</option>
                 <option value="delivery">Delivery</option>
               </select>
-              <select class="filter-select" id="prodBizFilter" onchange="filterProducts()">
-                <option value="all">All businesses</option>
-              </select>
+              <select class="filter-select" id="prodBizFilter" onchange="filterProducts()"><option value="all">All businesses</option></select>
             </div>
           </div>
-          <table>
-            <thead><tr><th>Product</th><th>Business</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
-            <tbody id="prodTableBody"></tbody>
-          </table>
+          <div class="table-scroll"><table><thead><tr><th>Product</th><th>Business</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead><tbody id="prodTableBody"></tbody></table></div>
         </div>
       </div>
 
-      <!-- ── ORDERS ── -->
+      <!-- DELIVERY ZONES -->
+      <div class="panel" id="panel-zones">
+        <div class="table-card">
+          <div class="table-card-header"><div class="table-card-title">Delivery zones</div></div>
+          <div class="table-scroll"><table><thead><tr><th>Zone</th><th>Delivery fee</th><th>Status</th><th>Map outline</th><th>Actions</th></tr></thead><tbody id="zonesTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
       <div class="panel" id="panel-orders">
         <div class="table-card">
           <div class="table-card-header">
-            <div class="table-card-title">All orders</div>
+            <div class="table-card-title">Orders</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input class="form-input" id="orderSearch" placeholder="Search order #, name, phone…" oninput="renderOrders()" style="width:220px;">
+              <select class="filter-select" id="orderFilter" onchange="renderOrders()">
+                <option value="all">All orders</option>
+                <option value="needs">Needs confirmation</option>
+                <option value="awaiting_payment">Awaiting payment</option>
+                <option value="active">In progress (paid → delivery)</option>
+                <option value="done">Delivered</option>
+                <option value="closed">Cancelled / expired</option>
+                <option value="legacy">WhatsApp orders (old)</option>
+              </select>
+              <button class="action-btn" onclick="loadOrders()">↻ Refresh</button>
+            </div>
           </div>
-          <table>
-            <thead><tr><th>Business</th><th>Category</th><th>Items</th><th>Total</th><th>Address</th><th>Date</th></tr></thead>
-            <tbody id="ordersTableBody"></tbody>
-          </table>
+          <div class="table-scroll"><table><thead><tr><th>Order</th><th>Business</th><th>Customer</th><th>Type / zone</th><th>Total</th><th>Status</th><th>Time</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
         </div>
       </div>
 
-      <!-- ── CUSTOMERS ── -->
+      <!-- CUSTOMERS -->
       <div class="panel" id="panel-customers">
         <div class="table-card">
-          <div class="table-card-header">
-            <div class="table-card-title">Registered customers</div>
-          </div>
-          <table>
-            <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead>
-            <tbody id="customersTableBody"></tbody>
-          </table>
+          <div class="table-card-header"><div class="table-card-title">Registered customers</div></div>
+          <div class="table-scroll"><table><thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody id="customersTableBody"></tbody></table></div>
         </div>
       </div>
 
@@ -487,49 +395,40 @@
   </div>
 </div>
 
-<!-- ── BUSINESS MODAL ── -->
+<!-- BUSINESS MODAL -->
 <div class="modal-overlay" id="bizModal">
   <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title" id="bizModalTitle">Add business</div>
-      <button class="modal-close" onclick="closeModal('bizModal')">✕</button>
-    </div>
+    <div class="modal-header"><div class="modal-title" id="bizModalTitle">Add business</div><button class="modal-close" onclick="closeModal('bizModal')">✕</button></div>
     <div class="modal-body">
       <div class="form-section-title">Business info</div>
       <div class="form-grid">
-        <div class="form-field span2">
-          <label class="form-label">Business name *</label>
-          <input class="form-input" id="bizName" placeholder="e.g. Plateau Kitchen">
-        </div>
+        <div class="form-field span2"><label class="form-label">Business name *</label><input class="form-input" id="bizName" placeholder="e.g. Plateau Kitchen"></div>
         <div class="form-field">
           <label class="form-label">Category *</label>
-          <select class="form-select" id="bizCategory">
+          <select class="form-select" id="bizCategory" onchange="onCategoryChange()">
             <option value="restaurant">Restaurant</option>
             <option value="pharmacy">Pharmacy</option>
+            <option value="store">Store</option>
             <option value="delivery">Delivery</option>
           </select>
         </div>
-        <div class="form-field">
-          <label class="form-label">WhatsApp number *</label>
-          <input class="form-input" id="bizWhatsapp" placeholder="2348012345678">
-          <span class="form-hint">Include country code, no + or spaces</span>
+        <div class="form-field" id="storeCategoryField" style="display:none;">
+          <label class="form-label">Store type *</label>
+          <select class="form-select" id="bizStoreCategory">
+            <option value="">Select store type…</option>
+            <option value="groceries">🛒 Groceries</option>
+            <option value="fashion">👗 Fashion</option>
+            <option value="electronics">📱 Electronics</option>
+            <option value="household">🏠 Household</option>
+            <option value="beauty">💄 Beauty</option>
+          </select>
         </div>
-        <div class="form-field span2">
-          <label class="form-label">Description</label>
-          <textarea class="form-textarea" id="bizDescription" placeholder="Short description of the business…"></textarea>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Address</label>
-          <input class="form-input" id="bizAddress" placeholder="e.g. Jimeta, Yola">
-        </div>
-        <div class="form-field">
-          <label class="form-label">Rating (0–5)</label>
-          <input class="form-input" id="bizRating" type="number" min="0" max="5" step="0.1" placeholder="4.8">
-        </div>
-        <div class="form-field">
-          <label class="form-label">Logo emoji</label>
-          <input class="form-input" id="bizLogoEmoji" placeholder="🍽️">
-        </div>
+        <div class="form-field"><label class="form-label">WhatsApp number *</label><input class="form-input" id="bizWhatsapp" placeholder="2348012345678"><span class="form-hint">Include country code, no + or spaces</span></div>
+        <div class="form-field span2"><label class="form-label">Description</label><textarea class="form-textarea" id="bizDescription" placeholder="Short description…"></textarea></div>
+        <div class="form-field"><label class="form-label">Address</label><input class="form-input" id="bizAddress" placeholder="e.g. Jimeta, Yola"></div>
+        <div class="form-field"><label class="form-label">Rating (0–5)</label><input class="form-input" id="bizRating" type="number" min="0" max="5" step="0.1" placeholder="4.8"></div>
+        <div class="form-field"><label class="form-label">Logo emoji</label><input class="form-input" id="bizLogoEmoji" placeholder="🏪"></div>
+        <div class="form-field"><label class="form-label">Cover emoji <span style="font-weight:400;color:var(--muted)">(fallback)</span></label><input class="form-input" id="bizCoverEmoji" placeholder="🛍️"></div>
         <div class="form-field span2">
           <label class="form-label">Cover image</label>
           <div class="img-upload-wrap" id="coverUploadWrap">
@@ -539,89 +438,119 @@
             <div class="img-upload-sub">JPG, PNG or WebP · Max 2MB · Recommended 1200×600px</div>
           </div>
           <img class="img-preview" id="coverPreview" alt="Cover preview">
-          <div class="img-uploading" id="coverUploading">Uploading image…</div>
+          <div class="img-uploading" id="coverUploading">Uploading…</div>
           <button class="img-remove-btn" id="coverRemoveBtn" onclick="removeCover()">✕ Remove image</button>
         </div>
-        <div class="form-field">
-          <label class="form-label">Cover emoji <span style="font-weight:400;color:var(--muted)">(fallback if no image)</span></label>
-          <input class="form-input" id="bizCoverEmoji" placeholder="🍛">
+        <div class="form-field"><label class="form-label">Opening time</label><input class="form-input" id="bizOpenTime" type="time" value="08:00"></div>
+        <div class="form-field"><label class="form-label">Closing time</label><input class="form-input" id="bizCloseTime" type="time" value="22:00"></div>
+      </div>
+      <div class="form-section-title">Order Options</div>
+      <div class="info-box">ℹ️ <strong>Reservations</strong> only apply to restaurants. <strong>Delivery fee</strong> only applies to delivery orders.</div>
+      <div class="toggle-row"><div><div class="toggle-label">🚚 Offers Delivery</div><div class="toggle-sub">Customers can order delivery</div></div><label class="toggle"><input type="checkbox" id="bizOffersDelivery" checked><span class="toggle-slider"></span></label></div>
+      <div class="toggle-row"><div><div class="toggle-label">🏃 Offers Pickup</div><div class="toggle-sub">Customers can pick up orders</div></div><label class="toggle"><input type="checkbox" id="bizOffersPickup" checked><span class="toggle-slider"></span></label></div>
+      <div class="toggle-row" id="reservationToggleRow" style="display:none;"><div><div class="toggle-label">📅 Reservations Enabled</div><div class="toggle-sub">Allow table reservation + pre-order</div></div><label class="toggle"><input type="checkbox" id="bizReservationsEnabled"><span class="toggle-slider"></span></label></div>
+      <div class="form-field" style="margin-top:12px;">
+        <label class="form-label">Delivery fee (₦), only used when delivery zones are switched off</label>
+        <input class="form-input" id="bizDeliveryFee" type="number" min="0" placeholder="0" value="0">
+        <span class="form-hint">With delivery zones on (the normal setup), the customer's area sets the delivery fee and this field is ignored. Use the Pickup fee below instead.</span>
+      </div>
+      <div class="form-section-title">Pickup fee &amp; location (for delivery pricing)</div>
+      <div class="form-field">
+        <label class="form-label">Pickup fee (₦)</label>
+        <input class="form-input" id="bizPickupFee" type="number" min="0" step="50" placeholder="0" value="0">
+        <span class="form-hint">Extra charge added to every delivery from this business, for riders who must travel far to collect. The customer pays: the delivery fee for their area + this pickup fee. Leave at 0 for businesses near your base.</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Where is this business? (tap the map)</label>
+        <div id="bizMap" style="height:240px;border-radius:12px;border:1px solid var(--border);"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn danger" onclick="clearBizPin()">Remove pin</button>
+          <span id="bizPinInfo" style="font-size:12px;color:var(--muted);">Tap the map to drop a pin where the business is.</span>
         </div>
-        <div class="form-field">
-          <label class="form-label">Opening time</label>
-          <input class="form-input" id="bizOpenTime" type="time" value="08:00">
-        </div>
-        <div class="form-field">
-          <label class="form-label">Closing time</label>
-          <input class="form-input" id="bizCloseTime" type="time" value="22:00">
-        </div>
+        <input class="form-input" id="bizLocationNote" placeholder="Landmark for riders, e.g. Opposite Jimeta Market" style="margin-top:8px;">
       </div>
       <div class="form-section-title">Status</div>
-      <div class="toggle-row">
-        <div><div class="toggle-label">Approved</div><div class="toggle-sub">Visible to customers on the platform</div></div>
-        <label class="toggle"><input type="checkbox" id="bizApproved" checked><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <div><div class="toggle-label">Open now</div><div class="toggle-sub">Override: mark as currently open</div></div>
-        <label class="toggle"><input type="checkbox" id="bizIsOpen" checked><span class="toggle-slider"></span></label>
-      </div>
+      <div class="toggle-row"><div><div class="toggle-label">✅ Approved</div><div class="toggle-sub">Visible to customers</div></div><label class="toggle"><input type="checkbox" id="bizApproved" checked><span class="toggle-slider"></span></label></div>
+      <div class="toggle-row"><div><div class="toggle-label">🟢 Open now</div><div class="toggle-sub">Override: mark as currently open</div></div><label class="toggle"><input type="checkbox" id="bizIsOpen" checked><span class="toggle-slider"></span></label></div>
+      <div class="toggle-row"><div><div class="toggle-label">💳 Online ordering &amp; payment</div><div class="toggle-sub">ON: customers order and pay online through Yora (Yora collects the money). OFF: orders go through WhatsApp and the shop collects payment.</div></div><label class="toggle"><input type="checkbox" id="bizOnlinePay"><span class="toggle-slider"></span></label></div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('bizModal')">Cancel</button>
-      <button class="btn-save" id="bizSaveBtn" onclick="saveBusiness()">
-        <div class="btn-spinner" id="bizSaveSpinner"></div>
-        <span id="bizSaveBtnText">Save business</span>
-      </button>
+      <button class="btn-save" id="bizSaveBtn" onclick="saveBusiness()"><div class="btn-spinner" id="bizSaveSpinner"></div><span id="bizSaveBtnText">Save business</span></button>
     </div>
   </div>
 </div>
 
-<!-- ── PRODUCT MODAL ── -->
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header"><div class="modal-title" id="orderModalTitle">Order</div><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
+    <div class="modal-body" id="orderModalBody"></div>
+    <div class="modal-footer" id="orderModalFooter" style="flex-wrap:wrap;"></div>
+  </div>
+</div>
+
+<!-- ZONE MODAL -->
+<div class="modal-overlay" id="zoneModal">
+  <div class="modal" style="max-width:760px;">
+    <div class="modal-header"><div class="modal-title" id="zoneModalTitle">Add zone</div><button class="modal-close" onclick="closeModal('zoneModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-section-title">Zone details</div>
+      <div class="form-grid">
+        <div class="form-field span2"><label class="form-label">Zone name *</label><input class="form-input" id="zoneName" placeholder="e.g. Jimeta"></div>
+        <div class="form-field"><label class="form-label">Delivery fee (₦) *</label><input class="form-input" id="zoneFee" type="number" min="0" step="50" placeholder="e.g. 1000"></div>
+        <div class="form-field"><label class="form-label">Display order</label><input class="form-input" id="zoneSort" type="number" min="0" placeholder="1"></div>
+        <div class="form-field span2"><label class="form-label">Coverage note (optional)</label><input class="form-input" id="zoneCoverage" placeholder="e.g. Around the Mubi Roundabout"></div>
+      </div>
+      <div class="toggle-row" style="margin-top:8px;"><div><div class="toggle-label">✅ Active</div><div class="toggle-sub">Customers can choose this zone at checkout</div></div><label class="toggle"><input type="checkbox" id="zoneActive" checked><span class="toggle-slider"></span></label></div>
+      <div class="form-section-title" style="margin-top:18px;">Zone outline on the map</div>
+      <div id="zoneMapNote" style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5;">Tap around the edge of the area to place points (at least 3). Drag a point to adjust it, or right-click a point to remove it. Grey outlines are your other zones: avoid overlapping them. Without an outline, customers can still pick this zone from the dropdown but not on the map.</div>
+      <div id="zoneMap" style="height:380px;border-radius:12px;border:1px solid var(--border);"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <button type="button" class="action-btn" onclick="undoZonePoint()">↩ Undo last point</button>
+        <button type="button" class="action-btn danger" onclick="clearZoneShape()">Clear outline</button>
+        <span id="zonePointCount" style="font-size:12px;color:var(--muted);margin-left:auto;">0 points</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('zoneModal')">Cancel</button>
+      <button class="btn-save" id="zoneSaveBtn" onclick="saveZone()"><span id="zoneSaveBtnText">Save zone</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
 <div class="modal-overlay" id="prodModal">
   <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title" id="prodModalTitle">Add product</div>
-      <button class="modal-close" onclick="closeModal('prodModal')">✕</button>
-    </div>
+    <div class="modal-header"><div class="modal-title" id="prodModalTitle">Add product</div><button class="modal-close" onclick="closeModal('prodModal')">✕</button></div>
     <div class="modal-body">
       <div class="form-grid">
+        <div class="form-field span2"><label class="form-label">Business *</label><select class="form-select" id="prodBusiness"></select></div>
+        <div class="form-field span2"><label class="form-label">Product name *</label><input class="form-input" id="prodName" placeholder="e.g. Jollof Rice + Chicken"></div>
+        <div class="form-field span2"><label class="form-label">Description</label><textarea class="form-textarea" id="prodDescription" placeholder="Short description…"></textarea></div>
+        <div class="form-field"><label class="form-label">Price (₦) *</label><input class="form-input" id="prodPrice" type="number" min="0" placeholder="2500"></div>
+        <div class="form-field"><label class="form-label">Category</label><input class="form-input" id="prodCategory" placeholder="e.g. Mains, Drinks, Grills"></div>
+        <div class="form-field"><label class="form-label">Emoji <span style="font-weight:400;color:var(--muted)">(fallback)</span></label><input class="form-input" id="prodEmoji" placeholder="📦"></div>
         <div class="form-field span2">
-          <label class="form-label">Business *</label>
-          <select class="form-select" id="prodBusiness"></select>
-        </div>
-        <div class="form-field span2">
-          <label class="form-label">Product name *</label>
-          <input class="form-input" id="prodName" placeholder="e.g. Jollof Rice + Chicken">
-        </div>
-        <div class="form-field span2">
-          <label class="form-label">Description</label>
-          <textarea class="form-textarea" id="prodDescription" placeholder="Short description…"></textarea>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Price (₦) *</label>
-          <input class="form-input" id="prodPrice" type="number" min="0" placeholder="2500">
-        </div>
-        <div class="form-field">
-          <label class="form-label">Menu category</label>
-          <input class="form-input" id="prodCategory" placeholder="e.g. Mains, Drinks, Grills">
-        </div>
-        <div class="form-field">
-          <label class="form-label">Emoji</label>
-          <input class="form-input" id="prodEmoji" placeholder="🍛">
+          <label class="form-label">Product image</label>
+          <div class="img-upload-wrap" id="prodImgUploadWrap">
+            <input type="file" class="img-upload-input" id="prodImgFile" accept="image/*" onchange="previewProdImg(this)">
+            <div class="img-upload-icon">🖼️</div>
+            <div class="img-upload-label">Click to upload product image</div>
+            <div class="img-upload-sub">JPG, PNG or WebP · Max 2MB · Recommended 400×400px</div>
+          </div>
+          <img class="img-preview" id="prodImgPreview" alt="Product image preview">
+          <div class="img-uploading" id="prodImgUploading">Uploading…</div>
+          <button class="img-remove-btn" id="prodImgRemoveBtn" onclick="removeProdImg()">✕ Remove image</button>
         </div>
       </div>
       <div style="margin-top:16px;">
-        <div class="toggle-row">
-          <div><div class="toggle-label">Available</div><div class="toggle-sub">Show this item on the menu</div></div>
-          <label class="toggle"><input type="checkbox" id="prodAvailable" checked><span class="toggle-slider"></span></label>
-        </div>
+        <div class="toggle-row"><div><div class="toggle-label">Available</div><div class="toggle-sub">Show this item on the menu</div></div><label class="toggle"><input type="checkbox" id="prodAvailable" checked><span class="toggle-slider"></span></label></div>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('prodModal')">Cancel</button>
-      <button class="btn-save" id="prodSaveBtn" onclick="saveProduct()">
-        <div class="btn-spinner" id="prodSaveSpinner"></div>
-        <span id="prodSaveBtnText">Save product</span>
-      </button>
+      <button class="btn-save" id="prodSaveBtn" onclick="saveProduct()"><div class="btn-spinner" id="prodSaveSpinner"></div><span id="prodSaveBtnText">Save product</span></button>
     </div>
   </div>
 </div>
@@ -629,102 +558,101 @@
 <script>
   const SUPABASE_URL      = 'https://fdwkdgqhnjyfupyevtkp.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd2tkZ3Fobmp5ZnVweWV2dGtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NjE2NjQsImV4cCI6MjA5NjIzNzY2NH0.g6ahJ2AfBbCtkeBKSOtfl0zzxUku5oE-zmp6AyiFaro';
+  const ADMIN_EMAILS = ['mahmud.umar.ramadan@gmail.com'];
 
   let sb, allBiz = [], allProducts = [], editingBizId = null, editingProdId = null;
+  let coverImageUrl = null, prodImageUrl = null;
 
-  // ── SIDEBAR MOBILE FUNCTIONS ──
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('sidebarOverlay').classList.toggle('show');
-  }
-
-  function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.remove('show');
-  }
+  // ── SIDEBAR ──
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('show'); }
+  function closeSidebar()  { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
 
   // ── TOAST ──
-  function toast(msg, type = '') {
+  function toast(msg, type='') {
     const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.className = 'toast show ' + type;
-    setTimeout(() => el.classList.remove('show'), 3000);
+    el.textContent = msg; el.className = 'toast show '+type;
+    setTimeout(() => el.classList.remove('show'), 3500);
   }
 
   // ── MODAL ──
-  function openModal(id)  { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  function openModal(id)  { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; if (id === 'bizModal') initBizMap(); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
 
-  // ── PANEL SWITCHER (with auto-close sidebar on mobile) ──
+  // ── ESCAPE HTML ──
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  // ── PANEL SWITCHER ──
   function switchPanel(name, btn) {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
+    document.getElementById('panel-'+name).classList.add('active');
     btn.classList.add('active');
-    const titles = { overview: 'Dashboard', businesses: 'Businesses', products: 'Products', orders: 'Orders', customers: 'Customers' };
-    document.getElementById('topbarTitle').textContent = titles[name] || name;
+    const titles = {overview:'Dashboard',businesses:'Businesses',products:'Products',orders:'Orders',customers:'Customers',zones:'Delivery zones'};
+    document.getElementById('topbarTitle').textContent = titles[name]||name;
     updateTopbarActions(name);
-    // Auto close sidebar on mobile after navigation
-    if (window.innerWidth <= 900) {
-      closeSidebar();
-    }
+    if (window.innerWidth <= 900) closeSidebar();
   }
 
   function updateTopbarActions(panel) {
     const el = document.getElementById('topbarActions');
-    if (panel === 'businesses') {
-      el.innerHTML = '<button class="btn-primary" onclick="openAddBusiness()">＋ Add business</button>';
-    } else if (panel === 'products') {
-      el.innerHTML = '<button class="btn-primary" onclick="openAddProduct()">＋ Add product</button>';
-    } else {
-      el.innerHTML = '';
-    }
+    if (panel==='businesses') el.innerHTML='<button class="btn-primary" onclick="openAddBusiness()">＋ Add business</button>';
+    else if (panel==='products') el.innerHTML='<button class="btn-primary" onclick="openAddProduct()">＋ Add product</button>';
+    else if (panel==='zones') el.innerHTML='<button class="btn-primary" onclick="openAddZone()">＋ Add zone</button>';
+    else el.innerHTML='';
   }
 
-  // ── SIGN OUT ──
-  async function handleSignOut() {
-    await sb.auth.signOut();
-    window.location.href = 'index.html';
+  async function handleSignOut() { await sb.auth.signOut(); window.location.href='index.html'; }
+
+  // ── CATEGORY CHANGE ──
+  function onCategoryChange() {
+    const cat = document.getElementById('bizCategory').value;
+    // Store type field
+    document.getElementById('storeCategoryField').style.display = cat==='store' ? 'block' : 'none';
+    if (cat!=='store') document.getElementById('bizStoreCategory').value = '';
+    // Reservations (restaurants only)
+    document.getElementById('reservationToggleRow').style.display = cat==='restaurant' ? 'flex' : 'none';
+    if (cat!=='restaurant') document.getElementById('bizReservationsEnabled').checked = false;
   }
 
-  // ── LOAD OVERVIEW ──
+  // ── OVERVIEW ──
   async function loadOverview() {
-    const [{ count: bizCount }, { count: approvedCount }, { count: orderCount }, { count: custCount }, { data: recentOrders }] = await Promise.all([
-      sb.from('businesses').select('*', { count: 'exact', head: true }),
-      sb.from('businesses').select('*', { count: 'exact', head: true }).eq('is_approved', true),
-      sb.from('orders').select('*', { count: 'exact', head: true }),
-      sb.from('profiles').select('*', { count: 'exact', head: true }),
-      sb.from('orders').select('*').order('created_at', { ascending: false }).limit(8),
+    const [{ count: bizCount },{ count: approvedCount },{ count: orderCount },{ count: custCount },{ data: recentOrders }] = await Promise.all([
+      sb.from('businesses').select('*',{count:'exact',head:true}),
+      sb.from('businesses').select('*',{count:'exact',head:true}).eq('is_approved',true),
+      sb.from('orders').select('*',{count:'exact',head:true}),
+      sb.from('profiles').select('*',{count:'exact',head:true}),
+      sb.from('orders').select('*').order('created_at',{ascending:false}).limit(8),
     ]);
-    document.getElementById('ovBiz').textContent       = bizCount ?? '—';
-    document.getElementById('ovApproved').textContent  = approvedCount ?? '—';
-    document.getElementById('ovOrders').textContent    = orderCount ?? '—';
-    document.getElementById('ovCustomers').textContent = custCount ?? '—';
+    document.getElementById('ovBiz').textContent       = bizCount??'—';
+    document.getElementById('ovApproved').textContent  = approvedCount??'—';
+    document.getElementById('ovOrders').textContent    = orderCount??'—';
+    document.getElementById('ovCustomers').textContent = custCount??'—';
+
+    const { count: storeCount } = await sb.from('businesses').select('*',{count:'exact',head:true}).eq('category','store').eq('is_approved',true);
+    document.getElementById('ovStores').textContent = storeCount??'—';
 
     const body = document.getElementById('recentOrdersBody');
-    if (!recentOrders || recentOrders.length === 0) {
-      body.innerHTML = '<tr class="empty-row"><td colspan="5">No orders yet</td></tr>';
-    } else {
-      body.innerHTML = recentOrders.map(o => `
-        <tr>
-          <td>${o.user_id?.slice(0,8) || '—'}…</td>
-          <td>${o.business_name || '—'}</td>
-          <td><span class="badge ${o.category === 'restaurant' ? 'orange' : o.category === 'pharmacy' ? 'green' : 'blue'}">${o.category || '—'}</span></td>
-          <td>₦${(o.total || 0).toLocaleString()}</td>
-          <td>${new Date(o.created_at).toLocaleDateString('en-NG')}</td>
-        </tr>`).join('');
-    }
+    if (!recentOrders?.length) { body.innerHTML='<tr class="empty-row"><td colspan="4">No orders yet</td></tr>'; return; }
+    const badgeMap = {restaurant:'orange',pharmacy:'green',store:'purple',delivery:'blue'};
+    body.innerHTML = recentOrders.map(o =>
+      '<tr><td style="font-weight:600;">'+(o.business_name||'—')+'</td>'+
+      '<td><span class="badge '+(badgeMap[o.category]||'gray')+'">'+(o.category||'—')+'</span></td>'+
+      '<td style="font-weight:700;">₦'+(o.total||0).toLocaleString()+'</td>'+
+      '<td style="font-size:12px;color:var(--muted);">'+new Date(o.created_at).toLocaleDateString('en-NG')+'</td></tr>'
+    ).join('');
   }
 
-  // ── LOAD BUSINESSES ──
+  // ── BUSINESSES ──
   async function loadBusinesses() {
-    const { data, error } = await sb.from('businesses').select('*').order('created_at', { ascending: false });
-    if (error) { toast('Error loading businesses', 'error'); return; }
-    allBiz = data || [];
-    const pending = allBiz.filter(b => !b.is_approved).length;
+    const { data, error } = await sb.from('businesses').select('*').order('created_at',{ascending:false});
+    if (error) { toast('Error loading businesses','error'); return; }
+    allBiz = data||[];
+    const pending = allBiz.filter(b=>!b.is_approved).length;
     const badge = document.getElementById('pendingBadge');
-    if (pending > 0) { badge.style.display = 'inline-flex'; badge.textContent = pending; }
-    else badge.style.display = 'none';
+    if (pending>0) { badge.style.display='inline-flex'; badge.textContent=pending; } else badge.style.display='none';
     renderBizTable(allBiz);
     populateBizFilter();
   }
@@ -732,230 +660,293 @@
   function populateBizFilter() {
     const sel = document.getElementById('prodBizFilter');
     const selModal = document.getElementById('prodBusiness');
-    const opts = allBiz.filter(b => b.category === 'restaurant' || b.category === 'pharmacy' || b.category === 'delivery');
-    const html = opts.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
-    sel.innerHTML = '<option value="all">All businesses</option>' + html;
+    const html = allBiz.map(b=>'<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('');
+    sel.innerHTML = '<option value="all">All businesses</option>'+html;
     selModal.innerHTML = html;
   }
 
+  function getCatBadge(cat) { return {restaurant:'orange',pharmacy:'green',store:'purple',delivery:'blue'}[cat]||'gray'; }
+
   function renderBizTable(list) {
     const body = document.getElementById('bizTableBody');
-    if (!list.length) { body.innerHTML = '<tr class="empty-row"><td colspan="6">No businesses found</td></tr>'; return; }
-    body.innerHTML = list.map(b => `
-      <tr>
-        <td><div class="biz-cell"><div class="biz-emoji-sm">${b.logo_emoji || '🏪'}</div><div><div style="font-weight:600;">${escapeHtml(b.name)}</div><div style="font-size:11px;color:var(--muted);">${b.address || '—'}</div></div></div></td>
-        <td><span class="badge ${b.category === 'restaurant' ? 'orange' : b.category === 'pharmacy' ? 'green' : 'blue'}">${b.category}</span></td>
-        <td style="font-size:12px;color:var(--muted);">${b.whatsapp_number || '—'}</td>
-        <td><span class="badge ${b.is_approved ? 'green' : 'gray'}">${b.is_approved ? '✓ Approved' : 'Pending'}</span></td>
-        <td>${b.rating ? '★ ' + b.rating : '—'}</td>
-        <td><div class="actions-cell">
-          ${!b.is_approved ? `<button class="action-btn approve" onclick="approveBusiness('${b.id}')">Approve</button>` : ''}
-          <button class="action-btn" onclick="openEditBusiness('${b.id}')">Edit</button>
-          <button class="action-btn danger" onclick="deleteBusiness('${b.id}', '${escapeHtml(b.name).replace(/'/g, "\\'")}')">Delete</button>
-        </div></td>
-      </tr>`).join('');
+    if (!list.length) { body.innerHTML='<tr class="empty-row"><td colspan="6">No businesses found</td></tr>'; return; }
+    body.innerHTML = list.map(b => {
+      const opts = [(b.offers_delivery!==false)?'🚚':'', (b.offers_pickup!==false)?'🏃':'', b.reservations_enabled?'📅':''].filter(Boolean).join(' ')||'—';
+      const subcatLabel = b.store_category ? ' ('+b.store_category+')' : '';
+      const coverThumb = b.cover_image_url
+        ? '<img src="'+b.cover_image_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:9px;">'
+        : (b.logo_emoji||'🏪');
+      return '<tr>'+
+        '<td><div class="biz-cell"><div class="biz-emoji-sm">'+coverThumb+'</div>'+
+        '<div><div style="font-weight:600;">'+escapeHtml(b.name)+'</div><div style="font-size:11px;color:var(--muted);">'+(b.address||'—')+'</div></div></div></td>'+
+        '<td><span class="badge '+getCatBadge(b.category)+'">'+b.category+subcatLabel+'</span></td>'+
+        '<td style="font-size:12px;color:var(--muted);">'+(b.whatsapp_number||'—')+'</td>'+
+        '<td><span class="badge '+(b.is_approved?'green':'gray')+'">'+(b.is_approved?'✓ Approved':'Pending')+'</span> <span class="badge '+(b.online_payments_enabled?'blue':'gray')+'">'+(b.online_payments_enabled?'💳 Online pay':'💬 WhatsApp')+'</span></td>'+
+        '<td style="font-size:12px;">'+opts+'</td>'+
+        '<td><div class="actions-cell">'+
+          (!b.is_approved?'<button class="action-btn approve" onclick="approveBusiness(\''+b.id+'\')">Approve</button>':'')+
+          '<button class="action-btn" onclick="toggleOnlinePay(\''+b.id+'\')">'+(b.online_payments_enabled?'Switch to WhatsApp':'Switch to online')+'</button>'+
+          '<button class="action-btn" onclick="openEditBusiness(\''+b.id+'\')">Edit</button>'+
+          '<button class="action-btn danger" onclick="deleteBusiness(\''+b.id+'\',\''+escapeHtml(b.name).replace(/'/g,"\\'")+'\')" >Delete</button>'+
+        '</div></td></tr>';
+    }).join('');
   }
 
-  function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/[&<>]/g, function(m) {
-      if (m === '&') return '&amp;';
-      if (m === '<') return '&lt;';
-      if (m === '>') return '&gt;';
-      return m;
-    });
+  async function toggleOnlinePay(id) {
+    const b = allBiz.find(x => String(x.id) === String(id));
+    if (!b) return;
+    const turningOn = !b.online_payments_enabled;
+    const msg = turningOn
+      ? 'Switch "' + b.name + '" to ONLINE ordering and payment?\n\nCustomers will place orders on the website and pay online through Yora. Yora collects the money, so only do this if the business has agreed to be paid by Yora.'
+      : 'Switch "' + b.name + '" back to WHATSAPP orders?\n\nCustomers will send their order on WhatsApp and the business collects payment directly.';
+    if (!confirm(msg)) return;
+    const { data, error } = await sb.from('businesses').update({ online_payments_enabled: turningOn }).eq('id', id).select('id');
+    if (error || !data || !data.length) { toast('Could not update: ' + (error ? error.message : 'not allowed'), 'error'); return; }
+    b.online_payments_enabled = turningOn;
+    toast(turningOn ? 'Online payments ON for ' + b.name : 'Back to WhatsApp for ' + b.name, 'success');
+    filterBusinesses();
   }
 
   function filterBusinesses() {
     const q    = document.getElementById('bizSearch').value.toLowerCase();
     const cat  = document.getElementById('bizCategoryFilter').value;
     const stat = document.getElementById('bizStatusFilter').value;
-    let list   = allBiz;
-    if (q)           list = list.filter(b => b.name.toLowerCase().includes(q));
-    if (cat !== 'all') list = list.filter(b => b.category === cat);
-    if (stat === 'approved') list = list.filter(b => b.is_approved);
-    if (stat === 'pending')  list = list.filter(b => !b.is_approved);
+    let list = allBiz;
+    if (q)             list = list.filter(b=>b.name.toLowerCase().includes(q));
+    if (cat!=='all')   list = list.filter(b=>b.category===cat);
+    if (stat==='approved') list=list.filter(b=>b.is_approved);
+    if (stat==='pending')  list=list.filter(b=>!b.is_approved);
     renderBizTable(list);
   }
 
-  // ── ADD / EDIT BUSINESS ──
   function openAddBusiness() {
     editingBizId = null;
     document.getElementById('bizModalTitle').textContent  = 'Add business';
     document.getElementById('bizSaveBtnText').textContent = 'Save business';
-    ['bizName','bizWhatsapp','bizDescription','bizAddress'].forEach(id => document.getElementById(id).value = '');
+    ['bizName','bizWhatsapp','bizDescription','bizAddress'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('bizCategory').value   = 'restaurant';
+    document.getElementById('bizStoreCategory').value = '';
     document.getElementById('bizRating').value     = '';
-    document.getElementById('bizLogoEmoji').value  = '🍽️';
-    document.getElementById('bizCoverEmoji').value = '🍛';
+    document.getElementById('bizLogoEmoji').value  = '🏪';
+    document.getElementById('bizCoverEmoji').value = '🛍️';
     document.getElementById('bizOpenTime').value   = '08:00';
     document.getElementById('bizCloseTime').value  = '22:00';
     document.getElementById('bizApproved').checked = true;
     document.getElementById('bizIsOpen').checked   = true;
+    document.getElementById('bizOnlinePay').checked = false;
+    document.getElementById('bizOffersDelivery').checked = true;
+    document.getElementById('bizOffersPickup').checked   = true;
+    document.getElementById('bizReservationsEnabled').checked = false;
+    document.getElementById('bizDeliveryFee').value = '0';
+    document.getElementById('bizPickupFee').value = '0';
+    document.getElementById('bizLocationNote').value = '';
+    bizPin = null;
+    onCategoryChange();
     removeCover();
     openModal('bizModal');
   }
 
   function openEditBusiness(id) {
-    const biz = allBiz.find(b => b.id === id);
+    const biz = allBiz.find(b=>b.id===id);
     if (!biz) return;
     editingBizId = id;
     document.getElementById('bizModalTitle').textContent  = 'Edit business';
     document.getElementById('bizSaveBtnText').textContent = 'Save changes';
-    document.getElementById('bizName').value        = biz.name || '';
-    document.getElementById('bizCategory').value    = biz.category || 'restaurant';
-    document.getElementById('bizWhatsapp').value    = biz.whatsapp_number || '';
-    document.getElementById('bizDescription').value = biz.description || '';
-    document.getElementById('bizAddress').value     = biz.address || '';
-    document.getElementById('bizRating').value      = biz.rating || '';
-    document.getElementById('bizLogoEmoji').value   = biz.logo_emoji || '🍽️';
-    document.getElementById('bizCoverEmoji').value  = biz.cover_emoji || '🍛';
-    document.getElementById('bizOpenTime').value    = biz.opening_time?.slice(0,5) || '08:00';
-    document.getElementById('bizCloseTime').value   = biz.closing_time?.slice(0,5) || '22:00';
-    document.getElementById('bizApproved').checked  = biz.is_approved;
-    document.getElementById('bizIsOpen').checked    = biz.is_open;
-
-    coverImageUrl = biz.cover_image_url || null;
-    document.getElementById('bizCoverFile').value = '';
+    document.getElementById('bizName').value        = biz.name||'';
+    document.getElementById('bizCategory').value    = biz.category||'restaurant';
+    document.getElementById('bizStoreCategory').value = biz.store_category||'';
+    document.getElementById('bizWhatsapp').value    = biz.whatsapp_number||'';
+    document.getElementById('bizDescription').value = biz.description||'';
+    document.getElementById('bizAddress').value     = biz.address||'';
+    document.getElementById('bizRating').value      = biz.rating||'';
+    document.getElementById('bizLogoEmoji').value   = biz.logo_emoji||'🏪';
+    document.getElementById('bizCoverEmoji').value  = biz.cover_emoji||'🛍️';
+    document.getElementById('bizOpenTime').value    = biz.opening_time?.slice(0,5)||'08:00';
+    document.getElementById('bizCloseTime').value   = biz.closing_time?.slice(0,5)||'22:00';
+    document.getElementById('bizApproved').checked  = biz.is_approved!==false;
+    document.getElementById('bizIsOpen').checked    = biz.is_open!==false;
+    document.getElementById('bizOnlinePay').checked = !!biz.online_payments_enabled;
+    document.getElementById('bizOffersDelivery').checked = biz.offers_delivery!==false;
+    document.getElementById('bizOffersPickup').checked   = biz.offers_pickup!==false;
+    document.getElementById('bizReservationsEnabled').checked = biz.reservations_enabled||false;
+    document.getElementById('bizDeliveryFee').value = biz.delivery_fee||0;
+    document.getElementById('bizPickupFee').value = biz.pickup_fee||0;
+    document.getElementById('bizLocationNote').value = biz.location_note||'';
+    bizPin = (biz.location_lat != null && biz.location_lng != null) ? { lat: biz.location_lat, lng: biz.location_lng } : null;
+    onCategoryChange();
+    coverImageUrl = biz.cover_image_url||null;
+    document.getElementById('bizCoverFile').value='';
     document.getElementById('coverUploading').classList.remove('show');
     if (coverImageUrl) {
-      document.getElementById('coverPreview').src = coverImageUrl;
+      document.getElementById('coverPreview').src=coverImageUrl;
       document.getElementById('coverPreview').classList.add('show');
       document.getElementById('coverRemoveBtn').classList.add('show');
       document.getElementById('coverUploadWrap').classList.add('has-image');
-    } else {
-      removeCover();
-    }
-
+    } else removeCover();
     openModal('bizModal');
   }
 
   async function saveBusiness() {
     const name     = document.getElementById('bizName').value.trim();
     const whatsapp = document.getElementById('bizWhatsapp').value.trim();
-    if (!name)     { document.getElementById('bizName').classList.add('error');     toast('Business name is required', 'error'); return; }
-    if (!whatsapp) { document.getElementById('bizWhatsapp').classList.add('error'); toast('WhatsApp number is required', 'error'); return; }
+    const category = document.getElementById('bizCategory').value;
+
+    if (!name)     { document.getElementById('bizName').classList.add('error');     toast('Business name is required','error'); return; }
+    if (!whatsapp) { document.getElementById('bizWhatsapp').classList.add('error'); toast('WhatsApp number is required','error'); return; }
+    if (category==='store' && !document.getElementById('bizStoreCategory').value) {
+      toast('Please select a store type','error'); return;
+    }
     document.getElementById('bizName').classList.remove('error');
     document.getElementById('bizWhatsapp').classList.remove('error');
 
     const btn = document.getElementById('bizSaveBtn');
-    btn.disabled = true;
-    document.getElementById('bizSaveSpinner').style.display = 'block';
+    btn.disabled=true; document.getElementById('bizSaveSpinner').style.display='block';
 
-    const targetId = editingBizId || crypto.randomUUID();
-    const uploadedUrl = await uploadCoverImage(targetId);
-
+    // ── KEY FIX: for new businesses, insert WITHOUT id so Supabase generates it,
+    //    then upload the cover image using the returned id ──
     const payload = {
-      name,
-      category:         document.getElementById('bizCategory').value,
+      name, category,
+      store_category:   document.getElementById('bizStoreCategory').value||null,
       whatsapp_number:  whatsapp,
-      description:      document.getElementById('bizDescription').value.trim() || null,
-      address:          document.getElementById('bizAddress').value.trim() || null,
-      rating:           parseFloat(document.getElementById('bizRating').value) || null,
-      logo_emoji:       document.getElementById('bizLogoEmoji').value.trim() || '🍽️',
-      cover_emoji:      document.getElementById('bizCoverEmoji').value.trim() || '🍛',
-      cover_image_url:  uploadedUrl || coverImageUrl || null,
-      opening_time:     document.getElementById('bizOpenTime').value || null,
-      closing_time:     document.getElementById('bizCloseTime').value || null,
+      description:      document.getElementById('bizDescription').value.trim()||null,
+      address:          document.getElementById('bizAddress').value.trim()||null,
+      rating:           parseFloat(document.getElementById('bizRating').value)||null,
+      logo_emoji:       document.getElementById('bizLogoEmoji').value.trim()||'🏪',
+      cover_emoji:      document.getElementById('bizCoverEmoji').value.trim()||'🛍️',
+      cover_image_url:  coverImageUrl||null,  // existing URL for edits; new uploads handled below
+      opening_time:     document.getElementById('bizOpenTime').value||null,
+      closing_time:     document.getElementById('bizCloseTime').value||null,
       is_approved:      document.getElementById('bizApproved').checked,
       is_open:          document.getElementById('bizIsOpen').checked,
+      online_payments_enabled: document.getElementById('bizOnlinePay').checked,
+      offers_delivery:  document.getElementById('bizOffersDelivery').checked,
+      offers_pickup:    document.getElementById('bizOffersPickup').checked,
+      reservations_enabled: document.getElementById('bizReservationsEnabled').checked,
+      delivery_fee:     parseFloat(document.getElementById('bizDeliveryFee').value)||0,
+      pickup_fee:       parseFloat(document.getElementById('bizPickupFee').value)||0,
+      location_lat:     bizPin ? bizPin.lat : null,
+      location_lng:     bizPin ? bizPin.lng : null,
+      location_note:    document.getElementById('bizLocationNote').value.trim()||null,
     };
 
-    let error;
+    let error, savedId;
+
     if (editingBizId) {
+      // EDIT: upload image first using existing ID, then update
+      const uploadedUrl = await uploadCoverImage(editingBizId);
+      if (uploadedUrl) payload.cover_image_url = uploadedUrl;
       ({ error } = await sb.from('businesses').update(payload).eq('id', editingBizId));
+      savedId = editingBizId;
     } else {
-      ({ error } = await sb.from('businesses').insert({ ...payload, id: targetId }));
+      // INSERT: let Supabase generate the ID, then upload image and update
+      const { data: inserted, error: insertError } = await sb
+        .from('businesses').insert(payload).select('id').single();
+      error = insertError;
+      if (!error && inserted) {
+        savedId = inserted.id;
+        // Now upload image using the real DB-generated ID
+        const uploadedUrl = await uploadCoverImage(savedId);
+        if (uploadedUrl) {
+          await sb.from('businesses').update({ cover_image_url: uploadedUrl }).eq('id', savedId);
+        }
+      }
     }
 
-    btn.disabled = false;
-    document.getElementById('bizSaveSpinner').style.display = 'none';
+    btn.disabled=false; document.getElementById('bizSaveSpinner').style.display='none';
 
-    if (error) { toast('Error: ' + error.message, 'error'); return; }
-    toast(editingBizId ? 'Business updated ✓' : 'Business added ✓', 'success');
+    if (error) { toast('Error saving: '+error.message,'error'); console.error(error); return; }
+    toast(editingBizId?'Business updated ✓':'Business added ✓','success');
     closeModal('bizModal');
     loadBusinesses();
+    loadOverview();
   }
 
   async function approveBusiness(id) {
-    const { error } = await sb.from('businesses').update({ is_approved: true }).eq('id', id);
-    if (error) { toast('Error approving', 'error'); return; }
-    toast('Business approved ✓', 'success');
-    loadBusinesses();
+    const { error } = await sb.from('businesses').update({is_approved:true}).eq('id',id);
+    if (error) { toast('Error approving','error'); return; }
+    toast('Business approved ✓','success'); loadBusinesses();
   }
 
   async function deleteBusiness(id, name) {
-    if (!confirm('Delete "' + name + '"? This will also delete all their products.')) return;
-    const { error } = await sb.from('businesses').delete().eq('id', id);
-    if (error) { toast('Error deleting', 'error'); return; }
-    toast('Business deleted', 'success');
-    loadBusinesses();
-    loadProducts();
+    if (!confirm('Delete "'+name+'"? This will also delete all their products.')) return;
+    const { error } = await sb.from('businesses').delete().eq('id',id);
+    if (error) { toast('Error deleting','error'); return; }
+    toast('Business deleted','success'); loadBusinesses(); loadProducts(); loadOverview();
   }
 
-  // ── LOAD PRODUCTS ──
+  // ── PRODUCTS ──
   async function loadProducts() {
-    const { data, error } = await sb.from('products').select('*, businesses(name)').order('created_at', { ascending: false });
-    if (error) { toast('Error loading products', 'error'); return; }
-    allProducts = data || [];
+    const { data, error } = await sb.from('products').select('*, businesses(name,category)').order('created_at',{ascending:false});
+    if (error) { toast('Error loading products','error'); return; }
+    allProducts = data||[];
     renderProdTable(allProducts);
   }
 
   function renderProdTable(list) {
     const body = document.getElementById('prodTableBody');
-    if (!list.length) { body.innerHTML = '<tr class="empty-row"><td colspan="6">No products found</td></tr>'; return; }
-    body.innerHTML = list.map(p => `
-      <tr>
-        <td><div class="biz-cell"><div class="biz-emoji-sm">${p.emoji || '🍛'}</div><div style="font-weight:600;">${escapeHtml(p.name)}</div></div></td>
-        <td style="font-size:12px;color:var(--muted);">${p.businesses?.name || '—'}</td>
-        <td style="font-size:12px;">${p.category || '—'}</td>
-        <td style="font-weight:700;">₦${Number(p.price).toLocaleString()}</td>
-        <td><span class="badge ${p.is_available ? 'green' : 'gray'}">${p.is_available ? 'Yes' : 'No'}</span></td>
-        <td><div class="actions-cell">
-          <button class="action-btn" onclick="openEditProduct('${p.id}')">Edit</button>
-          <button class="action-btn danger" onclick="deleteProduct('${p.id}', '${escapeHtml(p.name).replace(/'/g, "\\'")}')">Delete</button>
-        </div></td>
-      </tr>`).join('');
+    if (!list.length) { body.innerHTML='<tr class="empty-row"><td colspan="6">No products found</td></tr>'; return; }
+    body.innerHTML = list.map(p => {
+      const imgHtml = p.image_url
+        ? '<img src="'+p.image_url+'" style="width:32px;height:32px;object-fit:cover;border-radius:8px;">'
+        : (p.emoji||'📦');
+      const bizCat = p.businesses?.category||'';
+      return '<tr>'+
+        '<td><div class="biz-cell"><div class="biz-emoji-sm">'+imgHtml+'</div><div style="font-weight:600;">'+escapeHtml(p.name)+'</div></div></td>'+
+        '<td style="font-size:12px;color:var(--muted);">'+(p.businesses?.name||'—')+'</td>'+
+        '<td><span class="badge '+getCatBadge(bizCat)+'">'+(bizCat||p.category||'—')+'</span></td>'+
+        '<td style="font-weight:700;">₦'+Number(p.price).toLocaleString()+'</td>'+
+        '<td><span class="badge '+(p.is_available?'green':'gray')+'">'+(p.is_available?'Yes':'No')+'</span></td>'+
+        '<td><div class="actions-cell">'+
+          '<button class="action-btn" onclick="openEditProduct(\''+p.id+'\')">Edit</button>'+
+          '<button class="action-btn danger" onclick="deleteProduct(\''+p.id+'\',\''+escapeHtml(p.name).replace(/'/g,"\\'")+'\')" >Delete</button>'+
+        '</div></td></tr>';
+    }).join('');
   }
 
   function filterProducts() {
     const q   = document.getElementById('prodSearch').value.toLowerCase();
     const biz = document.getElementById('prodBizFilter').value;
-    const cat = document.getElementById('prodCatFilter')?.value || 'all';
-    let list  = allProducts;
-    if (q)             list = list.filter(p => p.name.toLowerCase().includes(q));
-    if (biz !== 'all') list = list.filter(p => p.business_id === biz);
-    if (cat !== 'all') list = list.filter(p => {
-      const bizObj = allBiz.find(b => b.id === p.business_id);
-      return bizObj && bizObj.category === cat;
-    });
+    const cat = document.getElementById('prodCatFilter').value;
+    let list = allProducts;
+    if (q)             list = list.filter(p=>p.name.toLowerCase().includes(q));
+    if (biz!=='all')   list = list.filter(p=>p.business_id===biz);
+    if (cat!=='all')   list = list.filter(p=>p.businesses?.category===cat);
     renderProdTable(list);
   }
 
   function openAddProduct() {
-    editingProdId = null;
-    document.getElementById('prodModalTitle').textContent = 'Add product';
-    document.getElementById('prodSaveBtnText').textContent = 'Save product';
-    ['prodName','prodDescription','prodCategory','prodEmoji'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('prodPrice').value     = '';
-    document.getElementById('prodEmoji').value     = '🍛';
-    document.getElementById('prodAvailable').checked = true;
+    editingProdId=null; prodImageUrl=null;
+    document.getElementById('prodModalTitle').textContent='Add product';
+    document.getElementById('prodSaveBtnText').textContent='Save product';
+    ['prodName','prodDescription','prodCategory'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('prodPrice').value='';
+    document.getElementById('prodEmoji').value='📦';
+    document.getElementById('prodAvailable').checked=true;
+    removeProdImg();
     openModal('prodModal');
   }
 
   function openEditProduct(id) {
-    const prod = allProducts.find(p => p.id === id);
+    const prod = allProducts.find(p=>p.id===id);
     if (!prod) return;
-    editingProdId = id;
-    document.getElementById('prodModalTitle').textContent = 'Edit product';
-    document.getElementById('prodSaveBtnText').textContent = 'Save changes';
-    document.getElementById('prodBusiness').value    = prod.business_id || '';
-    document.getElementById('prodName').value        = prod.name || '';
-    document.getElementById('prodDescription').value = prod.description || '';
-    document.getElementById('prodPrice').value       = prod.price || '';
-    document.getElementById('prodCategory').value    = prod.category || '';
-    document.getElementById('prodEmoji').value       = prod.emoji || '🍛';
+    editingProdId=id; prodImageUrl=prod.image_url||null;
+    document.getElementById('prodModalTitle').textContent='Edit product';
+    document.getElementById('prodSaveBtnText').textContent='Save changes';
+    document.getElementById('prodBusiness').value    = prod.business_id||'';
+    document.getElementById('prodName').value        = prod.name||'';
+    document.getElementById('prodDescription').value = prod.description||'';
+    document.getElementById('prodPrice').value       = prod.price||'';
+    document.getElementById('prodCategory').value    = prod.category||'';
+    document.getElementById('prodEmoji').value       = prod.emoji||'📦';
     document.getElementById('prodAvailable').checked = prod.is_available;
+    document.getElementById('prodImgFile').value='';
+    document.getElementById('prodImgUploading').classList.remove('show');
+    if (prodImageUrl) {
+      document.getElementById('prodImgPreview').src=prodImageUrl;
+      document.getElementById('prodImgPreview').classList.add('show');
+      document.getElementById('prodImgRemoveBtn').classList.add('show');
+      document.getElementById('prodImgUploadWrap').classList.add('has-image');
+    } else removeProdImg();
     openModal('prodModal');
   }
 
@@ -963,219 +954,745 @@
     const name     = document.getElementById('prodName').value.trim();
     const price    = parseFloat(document.getElementById('prodPrice').value);
     const business = document.getElementById('prodBusiness').value;
-    if (!name)          { toast('Product name is required', 'error'); return; }
-    if (!price || price <= 0) { toast('Valid price is required', 'error'); return; }
-    if (!business)      { toast('Select a business', 'error'); return; }
+    if (!name)            { toast('Product name is required','error'); return; }
+    if (!price||price<=0) { toast('Valid price is required','error'); return; }
+    if (!business)        { toast('Select a business','error'); return; }
+
+    const btn = document.getElementById('prodSaveBtn');
+    btn.disabled=true; document.getElementById('prodSaveSpinner').style.display='block';
 
     const payload = {
-      business_id:  business,
-      name,
-      description:  document.getElementById('prodDescription').value.trim() || null,
+      business_id: business, name,
+      description: document.getElementById('prodDescription').value.trim()||null,
       price,
-      category:     document.getElementById('prodCategory').value.trim() || null,
-      emoji:        document.getElementById('prodEmoji').value.trim() || '🍛',
+      category:    document.getElementById('prodCategory').value.trim()||null,
+      emoji:       document.getElementById('prodEmoji').value.trim()||'📦',
+      image_url:   prodImageUrl||null,
       is_available: document.getElementById('prodAvailable').checked,
     };
 
-    const btn = document.getElementById('prodSaveBtn');
-    btn.disabled = true;
-    document.getElementById('prodSaveSpinner').style.display = 'block';
+    let error, savedId;
 
-    let error;
     if (editingProdId) {
+      const uploadedUrl = await uploadProductImage(editingProdId);
+      if (uploadedUrl) payload.image_url = uploadedUrl;
       ({ error } = await sb.from('products').update(payload).eq('id', editingProdId));
     } else {
-      ({ error } = await sb.from('products').insert(payload));
+      const { data: inserted, error: insertError } = await sb
+        .from('products').insert(payload).select('id').single();
+      error = insertError;
+      if (!error && inserted) {
+        savedId = inserted.id;
+        const uploadedUrl = await uploadProductImage(savedId);
+        if (uploadedUrl) {
+          await sb.from('products').update({ image_url: uploadedUrl }).eq('id', savedId);
+        }
+      }
     }
 
-    btn.disabled = false;
-    document.getElementById('prodSaveSpinner').style.display = 'none';
-
-    if (error) { toast('Error: ' + error.message, 'error'); return; }
-    toast(editingProdId ? 'Product updated ✓' : 'Product added ✓', 'success');
-    closeModal('prodModal');
-    loadProducts();
+    btn.disabled=false; document.getElementById('prodSaveSpinner').style.display='none';
+    if (error) { toast('Error: '+error.message,'error'); console.error(error); return; }
+    toast(editingProdId?'Product updated ✓':'Product added ✓','success');
+    closeModal('prodModal'); loadProducts();
   }
 
   async function deleteProduct(id, name) {
-    if (!confirm('Delete "' + name + '"?')) return;
-    const { error } = await sb.from('products').delete().eq('id', id);
-    if (error) { toast('Error deleting', 'error'); return; }
-    toast('Product deleted', 'success');
-    loadProducts();
+    if (!confirm('Delete "'+name+'"?')) return;
+    const { error } = await sb.from('products').delete().eq('id',id);
+    if (error) { toast('Error deleting','error'); return; }
+    toast('Product deleted','success'); loadProducts();
   }
 
-  // ── LOAD ORDERS ──
+  // ── ORDERS ──
+  // ── ORDERS ──
+  const ORDER_STATUS = {
+    pending:            { label: 'Awaiting confirmation', cls: 'orange' },
+    awaiting_payment:   { label: 'Awaiting payment',      cls: 'blue' },
+    payment_processing: { label: 'Payment processing',    cls: 'blue' },
+    paid:               { label: 'Paid',                  cls: 'green' },
+    preparing:          { label: 'Preparing',             cls: 'purple' },
+    ready_for_pickup:   { label: 'Ready for pickup',      cls: 'purple' },
+    rider_assigned:     { label: 'Rider assigned',        cls: 'purple' },
+    picked_up:          { label: 'Picked up',             cls: 'purple' },
+    out_for_delivery:   { label: 'Out for delivery',      cls: 'purple' },
+    delivered:          { label: 'Delivered',             cls: 'green' },
+    cancelled:          { label: 'Cancelled',             cls: 'red' },
+    expired:            { label: 'Expired',               cls: 'gray' }
+  };
+  let allOrders = [], ordersChannel = null, viewingOrderId = null, paymentWindowMin = 15;
+
+  const esc = v => escapeHtml(v == null ? '' : String(v));
+  const money = n => '₦' + Number(n || 0).toLocaleString();
+
+  function statusInfo(o) {
+    if (!o.order_type || o.payment_channel === 'whatsapp') return { label: 'WhatsApp order', cls: 'gray' };
+    return ORDER_STATUS[o.status] || { label: String(o.status || '—'), cls: 'gray' };
+  }
+  function statusLabel(s) { return (ORDER_STATUS[s] && ORDER_STATUS[s].label) || String(s || '—'); }
+
+  function timeAgo(d) {
+    const s = Math.floor((Date.now() - new Date(d).getTime()) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' hr ago';
+    return new Date(d).toLocaleDateString('en-NG');
+  }
+
+  function waLink(phone, text) {
+    let d = String(phone || '').replace(/[^0-9]/g, '');
+    if (!d) return '';
+    if (d.startsWith('0')) d = '234' + d.slice(1);
+    else if (d.length === 10) d = '234' + d;
+    return 'https://wa.me/' + d + '?text=' + encodeURIComponent(text || '');
+  }
+
+  function orderMatchesFilter(o, f) {
+    const legacy = !o.order_type || o.payment_channel === 'whatsapp';
+    switch (f) {
+      case 'needs':            return !legacy && o.status === 'pending';
+      case 'awaiting_payment': return !legacy && (o.status === 'awaiting_payment' || o.status === 'payment_processing');
+      case 'active':           return !legacy && ['paid','preparing','ready_for_pickup','rider_assigned','picked_up','out_for_delivery'].includes(o.status);
+      case 'done':             return !legacy && o.status === 'delivered';
+      case 'closed':           return !legacy && ['cancelled','expired'].includes(o.status);
+      case 'legacy':           return legacy;
+      default:                 return true;
+    }
+  }
+
+  function updateOrdersBadge() {
+    const n = allOrders.filter(o => o.order_type && o.payment_channel !== 'whatsapp' && o.status === 'pending').length;
+    const b = document.getElementById('ordersBadge');
+    if (!b) return;
+    b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
+  }
+
   async function loadOrders() {
-    const { data } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+    try {
+      const s = await sb.from('app_settings').select('value').eq('key', 'payment_window_minutes').maybeSingle();
+      if (s.data && Number(s.data.value) > 0) paymentWindowMin = Number(s.data.value);
+    } catch (e) {}
+    const { data } = await sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200);
+    allOrders = data || [];
+    renderOrders();
+    updateOrdersBadge();
+    startOrdersRealtime();
+  }
+
+  function renderOrders() {
     const body = document.getElementById('ordersTableBody');
-    if (!data || !data.length) { body.innerHTML = '<tr class="empty-row"><td colspan="6">No orders yet</td></tr>'; return; }
-    body.innerHTML = data.map(o => {
-      const items = Array.isArray(o.items) ? o.items.map(i => i.name + ' x' + i.qty).join(', ') : '—';
-      return `<tr>
-        <td style="font-weight:600;">${o.business_name || '—'}</td>
-        <td><span class="badge ${o.category === 'restaurant' ? 'orange' : o.category === 'pharmacy' ? 'green' : 'blue'}">${o.category || '—'}</span></td>
-        <td style="font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${items}">${items}</td>
-        <td style="font-weight:700;">₦${(o.total || 0).toLocaleString()}</td>
-        <td style="font-size:12px;color:var(--muted);">${o.address || '—'}</td>
-        <td style="font-size:12px;color:var(--muted);">${new Date(o.created_at).toLocaleDateString('en-NG')}</td>
-      </tr>`;
+    const f = document.getElementById('orderFilter').value;
+    const q = document.getElementById('orderSearch').value.trim().toLowerCase();
+    const rows = allOrders.filter(o => {
+      if (!orderMatchesFilter(o, f)) return false;
+      if (!q) return true;
+      return [o.order_number, o.business_name, o.customer_name, o.customer_phone, o.recipient_name, o.recipient_phone, o.address]
+        .some(v => v && String(v).toLowerCase().includes(q));
+    });
+    if (!rows.length) { body.innerHTML = '<tr class="empty-row"><td colspan="7">No orders found</td></tr>'; return; }
+    body.innerHTML = rows.map(o => {
+      const st = statusInfo(o);
+      const zone = allZones.find(z => String(z.id) === String(o.zone_id));
+      const overdue = o.status === 'awaiting_payment' && o.payment_deadline && new Date(o.payment_deadline).getTime() < Date.now();
+      const cust = o.order_type ? esc(o.customer_name || (o.user_id ? 'Registered user' : 'Guest')) : '—';
+      const custPhone = o.customer_phone ? '<div style="font-size:12px;color:var(--muted);font-weight:400;">' + esc(o.customer_phone) + '</div>' : '';
+      const typeText = o.order_type ? esc(o.order_type) + (zone ? ' · ' + esc(zone.name) : '') : esc(o.category || '—');
+      return '<tr style="cursor:pointer;" onclick="openOrder(\'' + o.id + '\')">' +
+        '<td style="font-weight:700;">' + esc(o.order_number || '—') + '</td>' +
+        '<td style="font-weight:600;">' + esc(o.business_name || '—') + '</td>' +
+        '<td style="font-weight:600;">' + cust + custPhone + '</td>' +
+        '<td style="font-size:12px;color:var(--muted);">' + typeText + '</td>' +
+        '<td style="font-weight:700;">' + money(o.total) + '</td>' +
+        '<td><span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' + (overdue ? ' <span class="badge red">Overdue</span>' : '') + ((o.payment_status === 'SUCCESSFUL' && ['cancelled','expired'].includes(o.status)) ? ' <span class="badge red">Paid, refund?</span>' : '') + '</td>' +
+        '<td style="font-size:12px;color:var(--muted);">' + timeAgo(o.created_at) + '</td></tr>';
     }).join('');
   }
 
-  // ── LOAD CUSTOMERS ──
+  // Live updates
+  function orderBeep() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      const ctx = new C(), osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.connect(g); g.connect(ctx.destination);
+      osc.frequency.value = 880; g.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.start(); osc.stop(ctx.currentTime + 0.25);
+    } catch (e) {}
+  }
+
+  function startOrdersRealtime() {
+    if (ordersChannel) return;
+    ordersChannel = sb.channel('orders-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, payload => {
+        if (payload.eventType === 'INSERT') {
+          if (!allOrders.some(x => x.id === payload.new.id)) allOrders.unshift(payload.new);
+          if (payload.new.order_type && payload.new.payment_channel !== 'whatsapp') { toast('🔔 New order ' + (payload.new.order_number || ''), 'success'); orderBeep(); }
+        } else if (payload.eventType === 'UPDATE') {
+          const i = allOrders.findIndex(x => x.id === payload.new.id);
+          if (i > -1) Object.assign(allOrders[i], payload.new); else allOrders.unshift(payload.new);
+        } else if (payload.eventType === 'DELETE' && payload.old) {
+          allOrders = allOrders.filter(x => x.id !== payload.old.id);
+        }
+        renderOrders(); updateOrdersBadge();
+        if (viewingOrderId) {
+          const cur = allOrders.find(x => x.id === viewingOrderId);
+          if (cur && document.getElementById('orderModal').classList.contains('open')) renderOrderModal(cur, false);
+        }
+      })
+      .subscribe();
+  }
+
+  // Order detail
+  function openOrder(id) {
+    const o = allOrders.find(x => x.id === id);
+    if (!o) return;
+    viewingOrderId = id;
+    renderOrderModal(o, true);
+    openModal('orderModal');
+  }
+  function closeOrderModal() { viewingOrderId = null; closeModal('orderModal'); }
+
+  function orderActions(o) {
+    if (!o.order_type || o.payment_channel === 'whatsapp' || !ORDER_STATUS[o.status]) return [];
+    const a = [];
+    switch (o.status) {
+      case 'pending':            a.push({ k: 'confirm',  label: o.order_type === 'dispatch' ? '✓ Confirm & set price' : '✓ Confirm order', primary: true }, { k: 'reject', label: 'Reject order', danger: true }); break;
+      case 'awaiting_payment':   a.push({ k: 'markpaid', label: 'Mark as paid (manual)', primary: true }, { k: 'expire', label: 'Mark expired' }); break;
+      case 'payment_processing': a.push({ k: 'markpaid', label: 'Mark as paid (manual)', primary: true }); break;
+      case 'paid':               a.push(o.order_type === 'dispatch' ? { k: 'rider', label: 'Assign rider', primary: true } : { k: 'preparing', label: 'Start preparing', primary: true }); break;
+      case 'preparing':          a.push({ k: 'ready', label: 'Mark ready', primary: true }); break;
+      case 'ready_for_pickup':
+        if (o.order_type === 'delivery') a.push({ k: 'rider', label: 'Assign rider', primary: true });
+        else a.push({ k: 'complete', label: o.order_type === 'pickup' ? 'Mark collected' : 'Mark completed', primary: true });
+        break;
+      case 'rider_assigned':     a.push({ k: 'pickedup', label: 'Picked up', primary: true }); break;
+      case 'picked_up':          a.push({ k: 'outfor', label: 'Out for delivery', primary: true }); break;
+      case 'out_for_delivery':   a.push({ k: 'delivered', label: 'Delivered', primary: true }); break;
+    }
+    if (!['pending', 'delivered', 'cancelled', 'expired'].includes(o.status)) a.push({ k: 'cancel', label: 'Cancel order', danger: true });
+    return a;
+  }
+
+  function renderOrderModal(o, loadHistory) {
+    const st = statusInfo(o);
+    const zone = allZones.find(z => String(z.id) === String(o.zone_id));
+    const items = Array.isArray(o.items) ? o.items : [];
+    const itemsSub = items.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0);
+    const biz = allBiz.find(b => String(b.id) === String(o.business_id)) || allBiz.find(b => b.name === o.business_name);
+    const pin = (o.dest_latitude != null && o.dest_longitude != null) ? 'https://www.google.com/maps?q=' + o.dest_latitude + ',' + o.dest_longitude : '';
+    const gps = (o.latitude != null && o.longitude != null) ? 'https://www.google.com/maps?q=' + o.latitude + ',' + o.longitude : '';
+    const itemText = items.map(i => '• ' + i.qty + ' x ' + i.name).join('\n');
+    const vendorMsg = 'New Yora order ' + (o.order_number || '') + '\n' + itemText + '\nPlease confirm everything is available.';
+    const custMsg = 'Hello, this is Yora about your order ' + (o.order_number || '') + '.';
+    const vendorLink = biz ? waLink(biz.whatsapp_number, vendorMsg) : '';
+    const custLink = waLink(o.customer_phone, custMsg);
+    const row = (k, v) => '<div class="od-row"><span>' + k + '</span><span>' + v + '</span></div>';
+
+    document.getElementById('orderModalTitle').textContent = o.order_number ? 'Order ' + o.order_number : 'Order';
+
+    let h = '<div class="od-sec" style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<span class="badge ' + st.cls + '">' + esc(st.label) + '</span>' +
+      (o.order_type ? '<span class="badge gray">' + (o.payment_channel === 'whatsapp' ? 'Shop collects payment (WhatsApp)' : 'Payment: ' + esc(o.payment_status || '—')) + '</span><span class="badge gray">' + esc(o.order_type) + '</span>' : '') +
+      '</div>';
+
+    h += '<div class="od-sec"><div class="od-title">Vendor</div>' +
+      row('Business', esc(o.business_name || '—')) +
+      ((biz && biz.location_lat != null && biz.location_lng != null) ? row('Location', '<a class="od-link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + biz.location_lat + ',' + biz.location_lng + '">Open in Maps ↗</a>' + (biz.location_note ? ' · ' + esc(biz.location_note) : '')) : (biz && biz.location_note ? row('Location', esc(biz.location_note)) : '')) +
+      (vendorLink ? row('Contact', '<a class="od-link" target="_blank" rel="noopener" href="' + vendorLink + '">WhatsApp the vendor ↗</a>') : '') +
+      '</div>';
+
+    h += '<div class="od-sec"><div class="od-title">Customer</div>' +
+      row('Name', esc(o.customer_name || (o.user_id ? 'Registered user' : 'Guest'))) +
+      row('Phone', o.customer_phone ? esc(o.customer_phone) + ' · <a class="od-link" target="_blank" rel="noopener" href="' + custLink + '">WhatsApp ↗</a>' : '—') +
+      '</div>';
+
+    if (o.order_type === 'delivery') {
+      h += '<div class="od-sec"><div class="od-title">Delivery</div>' +
+        row('Zone', zone ? esc(zone.name) : '—') +
+        row('Address', esc(o.address || '—')) +
+        ((o.recipient_name || o.recipient_phone) ? row('Deliver to', esc(o.recipient_name || '—') + (o.recipient_phone ? ' (' + esc(o.recipient_phone) + ')' : '')) : '') +
+        (pin ? row('Pinned spot', '<a class="od-link" target="_blank" rel="noopener" href="' + pin + '">Open in Maps ↗</a>') : '') +
+        (gps ? row('Customer GPS', '<a class="od-link" target="_blank" rel="noopener" href="' + gps + '">Open in Maps ↗</a>') : '') +
+        (o.rider_name ? row('Rider', esc(o.rider_name) + (o.rider_phone ? ' (' + esc(o.rider_phone) + ')' : '')) : '') +
+        '</div>';
+    } else if (o.address) {
+      h += '<div class="od-sec"><div class="od-title">Details</div>' +
+        row(o.order_type === 'reservation' ? 'Reservation' : (o.order_type === 'dispatch' ? 'Drop-off address' : 'Pickup'), esc(o.address)) +
+        (o.order_type === 'dispatch' && (o.recipient_name || o.recipient_phone) ? row('Receiver', esc(o.recipient_name || '—') + (o.recipient_phone ? ' (' + esc(o.recipient_phone) + ')' : '')) : '') +
+        (o.rider_name ? row('Rider', esc(o.rider_name) + (o.rider_phone ? ' (' + esc(o.rider_phone) + ')' : '')) : '') +
+        '</div>';
+    }
+
+    if (o.notes) h += '<div class="od-sec"><div class="od-title">Customer notes</div><div style="font-size:13px;line-height:1.5;">' + esc(o.notes) + '</div></div>';
+
+    h += '<div class="od-sec"><div class="od-title">Items</div>' +
+      (items.length ? items.map(i => row(esc(i.qty) + ' × ' + esc(i.name), money((Number(i.price) || 0) * (Number(i.qty) || 0)))).join('') : row('—', '—'));
+    if (o.order_type) {
+      h += row('Items subtotal', money(itemsSub)) + row('Delivery fee', money(o.delivery_fee)) + row('Service fee', money(o.service_fee));
+    }
+    h += row('<b style="color:var(--dark)">Total</b>', '<b>' + money(o.total) + '</b>') + '</div>';
+
+    if (o.status === 'awaiting_payment' && o.payment_deadline) {
+      const late = new Date(o.payment_deadline).getTime() < Date.now();
+      h += '<div class="od-sec"><div class="od-title">Payment deadline</div><div style="font-size:13px;' + (late ? 'color:var(--red);font-weight:700;' : '') + '">' +
+        new Date(o.payment_deadline).toLocaleString('en-NG') + (late ? ' — passed' : '') + '</div></div>';
+    }
+    if (['cancelled', 'expired'].includes(o.status) && o.payment_status === 'SUCCESSFUL') h += '<div class="od-sec"><div style="background:#FDECEA;color:#C0392B;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.5;">⚠️ The customer has PAID for this order, but it is ' + esc(o.status) + '. Refund them or reinstate the order.' + (o.status_note ? '<br><span style="font-weight:400;">' + esc(o.status_note) + '</span>' : '') + '</div></div>';
+    if (o.status === 'cancelled' && o.status_note) h += '<div class="od-sec"><div class="od-title">Reason</div><div style="font-size:13px;">' + esc(o.status_note) + '</div></div>';
+
+    h += '<div class="od-sec"><div class="od-title">History</div><div id="orderHistory" style="font-size:12px;color:var(--muted);">Loading…</div></div>';
+    document.getElementById('orderModalBody').innerHTML = h;
+
+    const acts = orderActions(o);
+    document.getElementById('orderModalFooter').innerHTML =
+      '<button class="btn-cancel" onclick="closeOrderModal()">Close</button>' +
+      acts.map(a => '<button class="' + (a.primary ? 'btn-save' : 'btn-cancel') + '"' + (a.danger ? ' style="color:var(--red);border-color:var(--red);"' : '') +
+        ' onclick="orderAction(\'' + o.id + '\',\'' + a.k + '\')">' + a.label + '</button>').join('');
+
+    if (loadHistory) loadOrderHistory(o.id);
+  }
+
+  async function loadOrderHistory(id) {
+    const el = document.getElementById('orderHistory');
+    if (!el) return;
+    const { data, error } = await sb.from('order_status_history').select('to_status,note,created_at').eq('order_id', id).order('created_at', { ascending: true });
+    if (viewingOrderId !== id || !document.getElementById('orderHistory')) return;
+    if (error || !data) { document.getElementById('orderHistory').textContent = 'Could not load history'; return; }
+    document.getElementById('orderHistory').innerHTML = data.length
+      ? data.map(h => '<div class="od-hist-row"><span style="flex-shrink:0;">' + new Date(h.created_at).toLocaleString('en-NG') + '</span><span><b>' + esc(statusLabel(h.to_status)) + '</b>' + (h.note ? ' — ' + esc(h.note) : '') + '</span></div>').join('')
+      : 'No history yet';
+  }
+
+  async function orderAction(id, key) {
+    const o = allOrders.find(x => x.id === id);
+    if (!o) return;
+    const now = new Date();
+    let patch = null, note = null;
+    switch (key) {
+      case 'confirm':
+        patch = { status: 'awaiting_payment', confirmed_at: now.toISOString(), payment_deadline: new Date(now.getTime() + paymentWindowMin * 60000).toISOString() };
+        if (o.order_type === 'dispatch') {
+          const q = prompt('Delivery price agreed with ' + (o.business_name || 'the dispatch company') + ' (₦):');
+          if (q === null) return;
+          const price = Number(String(q).replace(/[^0-9.]/g, ''));
+          if (!(price > 0)) { toast('Enter a valid price', 'error'); return; }
+          patch.delivery_fee = price;
+          patch.total = Number(o.service_fee || 0) + price;
+        }
+        break;
+      case 'reject':
+        note = prompt('Reason for rejecting this order (e.g. item not available):', 'Item not available');
+        if (note === null) return;
+        patch = { status: 'cancelled' };
+        break;
+      case 'markpaid':
+        if (!confirm('Mark ' + (o.order_number || 'this order') + ' as PAID?\n\nOnly do this if you have confirmed the money in your account.')) return;
+        patch = { status: 'paid', payment_status: 'SUCCESSFUL', paid_at: now.toISOString() };
+        break;
+      case 'expire':    patch = { status: 'expired' }; break;
+      case 'preparing': patch = { status: 'preparing' }; break;
+      case 'ready':     patch = { status: 'ready_for_pickup' }; break;
+      case 'rider': {
+        const rn = prompt('Rider name:');
+        if (!rn || !rn.trim()) return;
+        const rp = prompt('Rider phone number:') || '';
+        patch = { status: 'rider_assigned', rider_name: rn.trim(), rider_phone: rp.trim() || null };
+        break;
+      }
+      case 'pickedup':  patch = { status: 'picked_up' }; break;
+      case 'outfor':    patch = { status: 'out_for_delivery' }; break;
+      case 'delivered':
+      case 'complete':  patch = { status: 'delivered', delivered_at: now.toISOString() }; break;
+      case 'cancel':
+        note = prompt('Reason for cancelling this order:', '');
+        if (note === null) return;
+        patch = { status: 'cancelled' };
+        if (o.payment_status === 'SUCCESSFUL') patch.payment_status = 'REFUND_PENDING';
+        break;
+      default: return;
+    }
+    patch.status_note = note && note.trim() ? note.trim() : null;
+
+    const { data, error } = await sb.from('orders').update(patch).eq('id', id).eq('status', o.status).select('*');
+    if (error) { console.error('Order update failed:', error); toast('Could not update the order: ' + (error.message || 'unknown error'), 'error'); return; }
+    if (!data || !data.length) { toast('This order was changed by someone else. Reloading…', 'error'); await loadOrders(); return; }
+    Object.assign(o, data[0]);
+    toast('Order updated: ' + statusLabel(o.status), 'success');
+    renderOrders(); updateOrdersBadge();
+    if (viewingOrderId === id) { renderOrderModal(o, true); }
+    if (patch.payment_status === 'REFUND_PENDING') toast('Payment was received: remember to refund this customer', '');
+  }
+
+  // ── DELIVERY ZONES ──
+  let allZones = [], editingZoneId = null, leafletReady = null;
+  let zoneMap = null, zoneContextLayer = null, zoneShapeLayer = null, zoneVertexLayer = null, zoneVertices = [];
+
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (leafletReady) return leafletReady;
+    leafletReady = new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      js.onload = resolve; js.onerror = () => { leafletReady = null; reject(); };
+      document.head.appendChild(js);
+    });
+    return leafletReady;
+  }
+
+  // ── VENDOR LOCATION PIN (inside the business window) ──
+  let bizPin = null, bizMap = null, bizPinMarker = null, bizZoneLayer = null;
+
+  function ringContains(lat, lng, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const yi = ring[i][0], xi = ring[i][1], yj = ring[j][0], xj = ring[j][1];
+      if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  function updateBizPinInfo() {
+    const info = document.getElementById('bizPinInfo');
+    if (!info) return;
+    if (!bizPin) { info.textContent = 'Tap the map to drop a pin where the business is.'; return; }
+    const z = allZones.find(zz => Array.isArray(zz.boundary) && zz.boundary.length >= 3 && ringContains(bizPin.lat, bizPin.lng, zz.boundary));
+    info.textContent = '📍 Pin set' + (z ? ' · inside the "' + z.name + '" zone' : ' · outside every drawn zone');
+  }
+
+  function drawBizPin() {
+    if (!bizMap) return;
+    if (bizPinMarker) { bizMap.removeLayer(bizPinMarker); bizPinMarker = null; }
+    if (bizPin) bizPinMarker = L.marker([bizPin.lat, bizPin.lng]).addTo(bizMap);
+    updateBizPinInfo();
+  }
+
+  function clearBizPin() { bizPin = null; drawBizPin(); }
+
+  async function initBizMap() {
+    const info = document.getElementById('bizPinInfo');
+    try { await loadLeaflet(); } catch (e) { if (info) info.textContent = 'The map could not load. You can still save the business.'; return; }
+    if (!bizMap) {
+      bizMap = L.map('bizMap').setView([9.2035, 12.4954], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(bizMap);
+      bizZoneLayer = L.layerGroup().addTo(bizMap);
+      bizMap.on('click', e => { bizPin = { lat: e.latlng.lat, lng: e.latlng.lng }; drawBizPin(); });
+    }
+    bizZoneLayer.clearLayers();
+    allZones.forEach(z => {
+      if (Array.isArray(z.boundary) && z.boundary.length >= 3) {
+        L.polygon(z.boundary, { color: '#7a7a7a', weight: 1, dashArray: '4', fillOpacity: 0.05, interactive: false })
+          .bindTooltip(z.name, { permanent: true, direction: 'center', className: 'zone-label' }).addTo(bizZoneLayer);
+      }
+    });
+    drawBizPin();
+    setTimeout(() => {
+      bizMap.invalidateSize();
+      if (bizPin) bizMap.setView([bizPin.lat, bizPin.lng], 15);
+      else bizMap.setView([9.2035, 12.4954], 13);
+    }, 250);
+  }
+
+  async function loadZones() {
+    const body = document.getElementById('zonesTableBody');
+    try {
+      const { data, error } = await sb.from('delivery_zones').select('*').order('sort_order').order('name');
+      if (error) throw error;
+      allZones = data || [];
+    } catch (e) {
+      allZones = [];
+      body.innerHTML = '<tr class="empty-row"><td colspan="5">Could not load zones. Run the zones SQL scripts first.</td></tr>';
+      return;
+    }
+    if (!allZones.length) { body.innerHTML = '<tr class="empty-row"><td colspan="5">No zones yet</td></tr>'; return; }
+    body.innerHTML = allZones.map(z => {
+      const hasB = Array.isArray(z.boundary) && z.boundary.length >= 3;
+      return '<tr>' +
+        '<td style="font-weight:600;">' + escapeHtml(z.name) + '<div style="font-size:12px;color:var(--muted);font-weight:400;">' + escapeHtml(z.coverage_description || '') + '</div></td>' +
+        '<td style="font-weight:700;">₦' + Number(z.delivery_fee).toLocaleString() + '</td>' +
+        '<td><span class="badge ' + (z.is_active ? 'green' : 'gray') + '">' + (z.is_active ? 'Active' : 'Off') + '</span></td>' +
+        '<td><span class="badge ' + (hasB ? 'blue' : 'orange') + '">' + (hasB ? 'Outline drawn' : 'No outline') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button class="action-btn" onclick="openEditZone(\'' + z.id + '\')">Edit</button>' +
+          '<button class="action-btn" onclick="toggleZone(\'' + z.id + '\')">' + (z.is_active ? 'Switch off' : 'Switch on') + '</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  async function toggleZone(id) {
+    const z = allZones.find(x => String(x.id) === String(id));
+    if (!z) return;
+    const { data, error } = await sb.from('delivery_zones').update({ is_active: !z.is_active }).eq('id', id).select('id');
+    if (error || !data || !data.length) { toast('Could not update the zone', 'error'); return; }
+    toast(z.is_active ? 'Zone switched off' : 'Zone switched on', 'success');
+    await loadZones();
+  }
+
+  function openAddZone() {
+    editingZoneId = null;
+    document.getElementById('zoneModalTitle').textContent = 'Add zone';
+    ['zoneName', 'zoneFee', 'zoneCoverage'].forEach(i => { document.getElementById(i).value = ''; });
+    document.getElementById('zoneSort').value = String(allZones.length + 1);
+    document.getElementById('zoneActive').checked = true;
+    zoneVertices = [];
+    openZoneModal();
+  }
+
+  function openEditZone(id) {
+    const z = allZones.find(x => String(x.id) === String(id));
+    if (!z) return;
+    editingZoneId = z.id;
+    document.getElementById('zoneModalTitle').textContent = 'Edit zone';
+    document.getElementById('zoneName').value = z.name || '';
+    document.getElementById('zoneFee').value = z.delivery_fee;
+    document.getElementById('zoneSort').value = z.sort_order;
+    document.getElementById('zoneCoverage').value = z.coverage_description || '';
+    document.getElementById('zoneActive').checked = !!z.is_active;
+    zoneVertices = Array.isArray(z.boundary) ? z.boundary.map(p => [p[0], p[1]]) : [];
+    openZoneModal();
+  }
+
+  async function openZoneModal() {
+    openModal('zoneModal');
+    const note = document.getElementById('zoneMapNote');
+    try { await loadLeaflet(); }
+    catch (e) { note.textContent = 'The map could not load. You can still save the name and price.'; return; }
+
+    if (!zoneMap) {
+      zoneMap = L.map('zoneMap').setView([9.2035, 12.4954], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(zoneMap);
+      zoneContextLayer = L.layerGroup().addTo(zoneMap);
+      zoneShapeLayer   = L.layerGroup().addTo(zoneMap);
+      zoneVertexLayer  = L.layerGroup().addTo(zoneMap);
+      zoneMap.on('click', e => {
+        zoneVertices.push([e.latlng.lat, e.latlng.lng]);
+        drawZoneVertices(); drawZoneShape();
+      });
+    }
+
+    // Other zones in grey, for context
+    zoneContextLayer.clearLayers();
+    allZones.forEach(z => {
+      if (String(z.id) === String(editingZoneId)) return;
+      if (!Array.isArray(z.boundary) || z.boundary.length < 3) return;
+      L.polygon(z.boundary, { color: '#7a7a7a', weight: 1, dashArray: '4', fillOpacity: 0.06, interactive: false })
+        .bindTooltip(z.name, { permanent: true, direction: 'center', className: 'zone-label' })
+        .addTo(zoneContextLayer);
+    });
+
+    drawZoneVertices(); drawZoneShape();
+    setTimeout(() => {
+      zoneMap.invalidateSize();
+      let pts = zoneVertices.slice();
+      if (pts.length < 2) {
+        allZones.forEach(z => { if (Array.isArray(z.boundary)) pts = pts.concat(z.boundary); });
+      }
+      if (pts.length >= 2) zoneMap.fitBounds(L.latLngBounds(pts).pad(0.2));
+      else zoneMap.setView([9.2035, 12.4954], 13);
+    }, 200);
+  }
+
+  function drawZoneShape() {
+    zoneShapeLayer.clearLayers();
+    if (zoneVertices.length >= 3) L.polygon(zoneVertices, { color: '#E8830A', weight: 2, fillOpacity: 0.2, interactive: false }).addTo(zoneShapeLayer);
+    else if (zoneVertices.length === 2) L.polyline(zoneVertices, { color: '#E8830A', weight: 2, interactive: false }).addTo(zoneShapeLayer);
+  }
+
+  function drawZoneVertices() {
+    zoneVertexLayer.clearLayers();
+    zoneVertices.forEach((pt, i) => {
+      const m = L.marker(pt, { draggable: true, icon: L.divIcon({ className: 'zone-vertex', iconSize: [16, 16] }) }).addTo(zoneVertexLayer);
+      m.on('drag', ev => {
+        const ll = ev.target.getLatLng();
+        zoneVertices[i] = [ll.lat, ll.lng];
+        drawZoneShape();
+      });
+      m.on('contextmenu', () => { zoneVertices.splice(i, 1); drawZoneVertices(); drawZoneShape(); });
+    });
+    const n = zoneVertices.length;
+    document.getElementById('zonePointCount').textContent = n + (n === 1 ? ' point' : ' points');
+  }
+
+  function undoZonePoint() {
+    if (!zoneMap) return;
+    zoneVertices.pop();
+    drawZoneVertices(); drawZoneShape();
+  }
+
+  function clearZoneShape() {
+    if (!zoneMap) { zoneVertices = []; return; }
+    zoneVertices = [];
+    drawZoneVertices(); drawZoneShape();
+  }
+
+  async function saveZone() {
+    const name   = document.getElementById('zoneName').value.trim();
+    const feeRaw = document.getElementById('zoneFee').value;
+    const fee    = Number(feeRaw);
+    if (!name) { toast('Enter the zone name', 'error'); return; }
+    if (feeRaw === '' || !(fee >= 0)) { toast('Enter a valid delivery fee', 'error'); return; }
+    if (zoneVertices.length > 0 && zoneVertices.length < 3) { toast('An outline needs at least 3 points. Add more or clear it.', 'error'); return; }
+
+    const payload = {
+      name,
+      delivery_fee: fee,
+      coverage_description: document.getElementById('zoneCoverage').value.trim() || null,
+      is_active: document.getElementById('zoneActive').checked,
+      sort_order: parseInt(document.getElementById('zoneSort').value, 10) || 0,
+      boundary: zoneVertices.length >= 3 ? zoneVertices.map(p => [Number(p[0].toFixed(6)), Number(p[1].toFixed(6))]) : null
+    };
+
+    const btn = document.getElementById('zoneSaveBtn');
+    btn.disabled = true;
+    document.getElementById('zoneSaveBtnText').textContent = 'Saving…';
+
+    let res;
+    if (editingZoneId) res = await sb.from('delivery_zones').update(payload).eq('id', editingZoneId).select('id');
+    else               res = await sb.from('delivery_zones').insert(payload).select('id');
+
+    btn.disabled = false;
+    document.getElementById('zoneSaveBtnText').textContent = 'Save zone';
+
+    if (res.error) { toast(res.error.code === '23505' ? 'A zone with that name already exists' : 'Could not save the zone', 'error'); return; }
+    if (!res.data || !res.data.length) { toast('Not saved. Check that you are signed in as an admin.', 'error'); return; }
+
+    toast('Zone saved ✓', 'success');
+    closeModal('zoneModal');
+    await loadZones();
+  }
+
+  // ── CUSTOMERS ──
   async function loadCustomers() {
     const body = document.getElementById('customersTableBody');
-    const { data, error } = await sb.from('profiles').select('*').order('updated_at', { ascending: false });
-
-    if (error) {
-      console.error('Customers load error:', error.message);
-      body.innerHTML = '<tr class="empty-row"><td colspan="4">Could not load customers — check RLS policies</td></tr>';
-      return;
-    }
-
-    if (!data || !data.length) {
-      body.innerHTML = '<tr class="empty-row"><td colspan="4">No customers yet</td></tr>';
-      return;
-    }
-
-    const ovEl = document.getElementById('ovCustomers');
-    if (ovEl) ovEl.textContent = data.length;
-
+    const { data, error } = await sb.from('profiles').select('*').order('updated_at',{ascending:false});
+    if (error) { body.innerHTML='<tr class="empty-row"><td colspan="4">Could not load customers — check RLS policies.</td></tr>'; return; }
+    if (!data?.length) { body.innerHTML='<tr class="empty-row"><td colspan="4">No customers yet</td></tr>'; return; }
+    document.getElementById('ovCustomers').textContent = data.length;
     body.innerHTML = data.map(c => {
-      const initial = (c.full_name || c.email || '?').charAt(0).toUpperCase();
-      const name    = c.full_name || '—';
-      const email   = c.email || '—';
-      const phone   = c.phone || '—';
-      const joined  = c.updated_at ? new Date(c.updated_at).toLocaleDateString('en-NG') : '—';
-      const isAdmin = c.is_admin ? '<span class="badge orange" style="margin-left:6px;">Admin</span>' : '';
-      return '<tr>' +
-        '<td><div class="biz-cell"><div style="background:var(--saffron);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;width:32px;height:32px;border-radius:50%;flex-shrink:0;">' + initial + '</div>' +
-        '<div><div style="font-weight:600;">' + escapeHtml(name) + '</div>' + isAdmin + '</div></div></td>' +
-        '<td style="font-size:13px;">' + escapeHtml(email) + '</td>' +
-        '<td style="font-size:13px;">' + escapeHtml(phone) + '</td>' +
-        '<td style="font-size:12px;color:var(--muted);">' + joined + '</td>' +
-        '</tr>';
+      const initial = (c.full_name||c.email||'?').charAt(0).toUpperCase();
+      const isAdmin = c.is_admin?'<span class="badge orange" style="margin-left:6px;">Admin</span>':'';
+      return '<tr>'+
+        '<td><div class="biz-cell"><div style="background:var(--saffron);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;width:32px;height:32px;border-radius:50%;flex-shrink:0;">'+initial+'</div>'+
+        '<div><div style="font-weight:600;">'+escapeHtml(c.full_name||'—')+'</div>'+isAdmin+'</div></div></td>'+
+        '<td style="font-size:13px;">'+escapeHtml(c.email||'—')+'</td>'+
+        '<td style="font-size:13px;">'+escapeHtml(c.phone||'—')+'</td>'+
+        '<td style="font-size:12px;color:var(--muted);">'+(c.updated_at?new Date(c.updated_at).toLocaleDateString('en-NG'):'—')+'</td></tr>';
     }).join('');
   }
 
-  // ── ADMIN EMAILS ──
-  const ADMIN_EMAILS = ['mahmud.umar.ramadan@gmail.com'];
-
-  // ── IMAGE UPLOAD ──
-  let coverImageUrl = null;
-
+  // ── IMAGE UPLOADS ──
   function previewCover(input) {
-    const file = input.files[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      alert('Image is too large. Please use an image under 2MB.');
-      input.value = '';
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      document.getElementById('coverPreview').src = e.target.result;
+    const file=input.files[0]; if (!file) return;
+    if (file.size>2*1024*1024) { alert('Max 2MB.'); input.value=''; return; }
+    const reader=new FileReader();
+    reader.onload=e=>{
+      document.getElementById('coverPreview').src=e.target.result;
       document.getElementById('coverPreview').classList.add('show');
       document.getElementById('coverRemoveBtn').classList.add('show');
       document.getElementById('coverUploadWrap').classList.add('has-image');
     };
     reader.readAsDataURL(file);
   }
-
   function removeCover() {
-    coverImageUrl = null;
-    document.getElementById('bizCoverFile').value = '';
+    coverImageUrl=null;
+    document.getElementById('bizCoverFile').value='';
     document.getElementById('coverPreview').classList.remove('show');
     document.getElementById('coverRemoveBtn').classList.remove('show');
     document.getElementById('coverUploadWrap').classList.remove('has-image');
-    document.getElementById('coverPreview').src = '';
+    document.getElementById('coverPreview').src='';
   }
-
   async function uploadCoverImage(businessId) {
-    const fileInput = document.getElementById('bizCoverFile');
-    const file = fileInput.files[0];
-    if (!file) return coverImageUrl;
-
+    const file=document.getElementById('bizCoverFile').files[0];
+    if (!file) return null;
     document.getElementById('coverUploading').classList.add('show');
-    const ext = file.name.split('.').pop();
-    const path = 'covers/' + businessId + '-' + Date.now() + '.' + ext;
-    const { error } = await sb.storage.from('business-images').upload(path, file, { upsert: true });
+    const ext=file.name.split('.').pop();
+    const path='covers/'+businessId+'-'+Date.now()+'.'+ext;
+    const { error }=await sb.storage.from('business-images').upload(path,file,{upsert:true});
     document.getElementById('coverUploading').classList.remove('show');
-
-    if (error) {
-      toast('Image upload failed: ' + error.message, 'error');
-      return null;
-    }
-    const { data } = sb.storage.from('business-images').getPublicUrl(path);
-    return data.publicUrl;
+    if (error) { toast('Cover upload failed: '+error.message,'error'); return null; }
+    return sb.storage.from('business-images').getPublicUrl(path).data.publicUrl;
   }
 
-  // ── INIT DASHBOARD ──
+  function previewProdImg(input) {
+    const file=input.files[0]; if (!file) return;
+    if (file.size>2*1024*1024) { alert('Max 2MB.'); input.value=''; return; }
+    const reader=new FileReader();
+    reader.onload=e=>{
+      document.getElementById('prodImgPreview').src=e.target.result;
+      document.getElementById('prodImgPreview').classList.add('show');
+      document.getElementById('prodImgRemoveBtn').classList.add('show');
+      document.getElementById('prodImgUploadWrap').classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+  }
+  function removeProdImg() {
+    prodImageUrl=null;
+    document.getElementById('prodImgFile').value='';
+    document.getElementById('prodImgPreview').classList.remove('show');
+    document.getElementById('prodImgRemoveBtn').classList.remove('show');
+    document.getElementById('prodImgUploadWrap').classList.remove('has-image');
+    document.getElementById('prodImgPreview').src='';
+  }
+  async function uploadProductImage(productId) {
+    const file=document.getElementById('prodImgFile').files[0];
+    if (!file) return null;
+    document.getElementById('prodImgUploading').classList.add('show');
+    const ext=file.name.split('.').pop();
+    const path='products/'+productId+'-'+Date.now()+'.'+ext;
+    const { error }=await sb.storage.from('business-images').upload(path,file,{upsert:true});
+    document.getElementById('prodImgUploading').classList.remove('show');
+    if (error) { toast('Image upload failed: '+error.message,'error'); return null; }
+    return sb.storage.from('business-images').getPublicUrl(path).data.publicUrl;
+  }
+
+  // ── INIT ──
   async function initDashboard(session) {
-    const meta = session.user.user_metadata || {};
-    const name = meta.full_name || meta.first_name || session.user.email.split('@')[0];
-    document.getElementById('sidebarInitial').textContent = name.charAt(0).toUpperCase();
-    document.getElementById('sidebarName').textContent    = name;
-    await Promise.all([loadOverview(), loadBusinesses(), loadProducts(), loadOrders(), loadCustomers()]);
+    const meta=session.user.user_metadata||{};
+    const name=meta.full_name||meta.first_name||session.user.email.split('@')[0];
+    document.getElementById('sidebarInitial').textContent=name.charAt(0).toUpperCase();
+    document.getElementById('sidebarName').textContent=name;
+    await Promise.all([loadOverview(),loadBusinesses(),loadProducts(),loadOrders(),loadCustomers(),loadZones()]);
+    renderOrders();
     document.getElementById('pageLoader').classList.add('hide');
-    document.getElementById('app').style.display = 'flex';
+    document.getElementById('app').style.display='flex';
     updateTopbarActions('overview');
   }
 
   async function handleAdminLogin() {
-    const email    = document.getElementById('adminEmail').value.trim();
-    const password = document.getElementById('adminPassword').value;
-    const errEl    = document.getElementById('adminLoginError');
-    errEl.style.display = 'none';
-
-    if (!ADMIN_EMAILS.includes(email)) {
-      errEl.textContent = 'This email is not authorised as an admin.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    const btn = document.getElementById('adminLoginBtn');
-    btn.disabled = true; btn.textContent = 'Signing in…';
-
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    btn.disabled = false; btn.textContent = 'Sign in';
-
-    if (error) {
-      errEl.textContent = 'Incorrect email or password.';
-      errEl.style.display = 'block';
-      return;
-    }
-
+    const email=document.getElementById('adminEmail').value.trim();
+    const password=document.getElementById('adminPassword').value;
+    const errEl=document.getElementById('adminLoginError');
+    errEl.style.display='none';
+    if (!ADMIN_EMAILS.includes(email)) { errEl.textContent='This email is not authorised as an admin.'; errEl.style.display='block'; return; }
+    const btn=document.getElementById('adminLoginBtn');
+    btn.disabled=true; btn.textContent='Signing in…';
+    const { data, error }=await sb.auth.signInWithPassword({email,password});
+    btn.disabled=false; btn.textContent='Sign in';
+    if (error) { errEl.textContent='Incorrect email or password.'; errEl.style.display='block'; return; }
     document.getElementById('adminLoginScreen').classList.remove('show');
     document.getElementById('pageLoader').classList.remove('hide');
     await initDashboard(data.session);
   }
 
-  // ── EVENT LISTENERS ──
   window.addEventListener('DOMContentLoaded', async () => {
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data: { session } } = await sb.auth.getSession();
-
+    const { data:{ session } } = await sb.auth.getSession();
     if (!session) {
       document.getElementById('pageLoader').classList.add('hide');
       document.getElementById('adminLoginScreen').classList.add('show');
       return;
     }
-
     if (!ADMIN_EMAILS.includes(session.user.email)) {
       document.getElementById('pageLoader').classList.add('hide');
       document.getElementById('accessDenied').classList.add('show');
       return;
     }
-
     await initDashboard(session);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && document.getElementById('adminLoginScreen').classList.contains('show')) {
-      handleAdminLogin();
-    }
+  document.addEventListener('keydown', e => {
+    if (e.key==='Enter' && document.getElementById('adminLoginScreen').classList.contains('show')) handleAdminLogin();
   });
 </script>
 </body>
