@@ -450,9 +450,24 @@
       <div class="toggle-row"><div><div class="toggle-label">🏃 Offers Pickup</div><div class="toggle-sub">Customers can pick up orders</div></div><label class="toggle"><input type="checkbox" id="bizOffersPickup" checked><span class="toggle-slider"></span></label></div>
       <div class="toggle-row" id="reservationToggleRow" style="display:none;"><div><div class="toggle-label">📅 Reservations Enabled</div><div class="toggle-sub">Allow table reservation + pre-order</div></div><label class="toggle"><input type="checkbox" id="bizReservationsEnabled"><span class="toggle-slider"></span></label></div>
       <div class="form-field" style="margin-top:12px;">
-        <label class="form-label">Delivery fee (₦)</label>
+        <label class="form-label">Delivery fee (₦), only used when delivery zones are switched off</label>
         <input class="form-input" id="bizDeliveryFee" type="number" min="0" placeholder="0" value="0">
-        <span class="form-hint">Set to 0 for free delivery or to negotiate on WhatsApp.</span>
+        <span class="form-hint">With delivery zones on (the normal setup), the customer's area sets the delivery fee and this field is ignored. Use the Pickup fee below instead.</span>
+      </div>
+      <div class="form-section-title">Pickup fee &amp; location (for delivery pricing)</div>
+      <div class="form-field">
+        <label class="form-label">Pickup fee (₦)</label>
+        <input class="form-input" id="bizPickupFee" type="number" min="0" step="50" placeholder="0" value="0">
+        <span class="form-hint">Extra charge added to every delivery from this business, for riders who must travel far to collect. The customer pays: the delivery fee for their area + this pickup fee. Leave at 0 for businesses near your base.</span>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Where is this business? (tap the map)</label>
+        <div id="bizMap" style="height:240px;border-radius:12px;border:1px solid var(--border);"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn danger" onclick="clearBizPin()">Remove pin</button>
+          <span id="bizPinInfo" style="font-size:12px;color:var(--muted);">Tap the map to drop a pin where the business is.</span>
+        </div>
+        <input class="form-input" id="bizLocationNote" placeholder="Landmark for riders, e.g. Opposite Jimeta Market" style="margin-top:8px;">
       </div>
       <div class="form-section-title">Status</div>
       <div class="toggle-row"><div><div class="toggle-label">✅ Approved</div><div class="toggle-sub">Visible to customers</div></div><label class="toggle"><input type="checkbox" id="bizApproved" checked><span class="toggle-slider"></span></label></div>
@@ -560,7 +575,7 @@
   }
 
   // ── MODAL ──
-  function openModal(id)  { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+  function openModal(id)  { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; if (id === 'bizModal') initBizMap(); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
 
   // ── ESCAPE HTML ──
@@ -723,6 +738,9 @@
     document.getElementById('bizOffersPickup').checked   = true;
     document.getElementById('bizReservationsEnabled').checked = false;
     document.getElementById('bizDeliveryFee').value = '0';
+    document.getElementById('bizPickupFee').value = '0';
+    document.getElementById('bizLocationNote').value = '';
+    bizPin = null;
     onCategoryChange();
     removeCover();
     openModal('bizModal');
@@ -752,6 +770,9 @@
     document.getElementById('bizOffersPickup').checked   = biz.offers_pickup!==false;
     document.getElementById('bizReservationsEnabled').checked = biz.reservations_enabled||false;
     document.getElementById('bizDeliveryFee').value = biz.delivery_fee||0;
+    document.getElementById('bizPickupFee').value = biz.pickup_fee||0;
+    document.getElementById('bizLocationNote').value = biz.location_note||'';
+    bizPin = (biz.location_lat != null && biz.location_lng != null) ? { lat: biz.location_lat, lng: biz.location_lng } : null;
     onCategoryChange();
     coverImageUrl = biz.cover_image_url||null;
     document.getElementById('bizCoverFile').value='';
@@ -802,6 +823,10 @@
       offers_pickup:    document.getElementById('bizOffersPickup').checked,
       reservations_enabled: document.getElementById('bizReservationsEnabled').checked,
       delivery_fee:     parseFloat(document.getElementById('bizDeliveryFee').value)||0,
+      pickup_fee:       parseFloat(document.getElementById('bizPickupFee').value)||0,
+      location_lat:     bizPin ? bizPin.lat : null,
+      location_lng:     bizPin ? bizPin.lng : null,
+      location_note:    document.getElementById('bizLocationNote').value.trim()||null,
     };
 
     let error, savedId;
@@ -1170,6 +1195,7 @@
 
     h += '<div class="od-sec"><div class="od-title">Vendor</div>' +
       row('Business', esc(o.business_name || '—')) +
+      ((biz && biz.location_lat != null && biz.location_lng != null) ? row('Location', '<a class="od-link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + biz.location_lat + ',' + biz.location_lng + '">Open in Maps ↗</a>' + (biz.location_note ? ' · ' + esc(biz.location_note) : '')) : (biz && biz.location_note ? row('Location', esc(biz.location_note)) : '')) +
       (vendorLink ? row('Contact', '<a class="od-link" target="_blank" rel="noopener" href="' + vendorLink + '">WhatsApp the vendor ↗</a>') : '') +
       '</div>';
 
@@ -1313,6 +1339,59 @@
       document.head.appendChild(js);
     });
     return leafletReady;
+  }
+
+  // ── VENDOR LOCATION PIN (inside the business window) ──
+  let bizPin = null, bizMap = null, bizPinMarker = null, bizZoneLayer = null;
+
+  function ringContains(lat, lng, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const yi = ring[i][0], xi = ring[i][1], yj = ring[j][0], xj = ring[j][1];
+      if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  function updateBizPinInfo() {
+    const info = document.getElementById('bizPinInfo');
+    if (!info) return;
+    if (!bizPin) { info.textContent = 'Tap the map to drop a pin where the business is.'; return; }
+    const z = allZones.find(zz => Array.isArray(zz.boundary) && zz.boundary.length >= 3 && ringContains(bizPin.lat, bizPin.lng, zz.boundary));
+    info.textContent = '📍 Pin set' + (z ? ' · inside the "' + z.name + '" zone' : ' · outside every drawn zone');
+  }
+
+  function drawBizPin() {
+    if (!bizMap) return;
+    if (bizPinMarker) { bizMap.removeLayer(bizPinMarker); bizPinMarker = null; }
+    if (bizPin) bizPinMarker = L.marker([bizPin.lat, bizPin.lng]).addTo(bizMap);
+    updateBizPinInfo();
+  }
+
+  function clearBizPin() { bizPin = null; drawBizPin(); }
+
+  async function initBizMap() {
+    const info = document.getElementById('bizPinInfo');
+    try { await loadLeaflet(); } catch (e) { if (info) info.textContent = 'The map could not load. You can still save the business.'; return; }
+    if (!bizMap) {
+      bizMap = L.map('bizMap').setView([9.2035, 12.4954], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(bizMap);
+      bizZoneLayer = L.layerGroup().addTo(bizMap);
+      bizMap.on('click', e => { bizPin = { lat: e.latlng.lat, lng: e.latlng.lng }; drawBizPin(); });
+    }
+    bizZoneLayer.clearLayers();
+    allZones.forEach(z => {
+      if (Array.isArray(z.boundary) && z.boundary.length >= 3) {
+        L.polygon(z.boundary, { color: '#7a7a7a', weight: 1, dashArray: '4', fillOpacity: 0.05, interactive: false })
+          .bindTooltip(z.name, { permanent: true, direction: 'center', className: 'zone-label' }).addTo(bizZoneLayer);
+      }
+    });
+    drawBizPin();
+    setTimeout(() => {
+      bizMap.invalidateSize();
+      if (bizPin) bizMap.setView([bizPin.lat, bizPin.lng], 15);
+      else bizMap.setView([9.2035, 12.4954], 13);
+    }, 250);
   }
 
   async function loadZones() {
