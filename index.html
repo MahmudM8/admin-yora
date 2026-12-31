@@ -452,13 +452,13 @@
       <div class="form-field" style="margin-top:12px;">
         <label class="form-label">Delivery fee (₦), only used when delivery zones are switched off</label>
         <input class="form-input" id="bizDeliveryFee" type="number" min="0" placeholder="0" value="0">
-        <span class="form-hint">With delivery zones on (the normal setup), the customer's area sets the delivery fee and this field is ignored. Use the Pickup fee below instead.</span>
+        <span class="form-hint">With delivery zones on (the normal setup), the customer's area sets the delivery fee and this field is ignored. Use the per-area prices below instead.</span>
       </div>
-      <div class="form-section-title">Pickup fee &amp; location (for delivery pricing)</div>
+      <div class="form-section-title">Delivery prices &amp; location</div>
       <div class="form-field">
-        <label class="form-label">Pickup fee (₦)</label>
-        <input class="form-input" id="bizPickupFee" type="number" min="0" step="50" placeholder="0" value="0">
-        <span class="form-hint">Extra charge added to every delivery from this business, for riders who must travel far to collect. The customer pays: the delivery fee for their area + this pickup fee. Leave at 0 for businesses near your base.</span>
+        <label class="form-label">This business's own delivery price for each area (₦)</label>
+        <span class="form-hint">Leave a box empty to use the normal price for that area. Fill one in to charge a different, TOTAL delivery price for orders from this business to that area. It replaces the area price; it is not added to it.</span>
+        <div id="bizZoneFees" style="margin-top:8px;"></div>
       </div>
       <div class="form-field">
         <label class="form-label">Where is this business? (tap the map)</label>
@@ -738,7 +738,7 @@
     document.getElementById('bizOffersPickup').checked   = true;
     document.getElementById('bizReservationsEnabled').checked = false;
     document.getElementById('bizDeliveryFee').value = '0';
-    document.getElementById('bizPickupFee').value = '0';
+    renderBizZoneFees({});
     document.getElementById('bizLocationNote').value = '';
     bizPin = null;
     onCategoryChange();
@@ -770,7 +770,7 @@
     document.getElementById('bizOffersPickup').checked   = biz.offers_pickup!==false;
     document.getElementById('bizReservationsEnabled').checked = biz.reservations_enabled||false;
     document.getElementById('bizDeliveryFee').value = biz.delivery_fee||0;
-    document.getElementById('bizPickupFee').value = biz.pickup_fee||0;
+    loadBizZoneFees(biz.id);
     document.getElementById('bizLocationNote').value = biz.location_note||'';
     bizPin = (biz.location_lat != null && biz.location_lng != null) ? { lat: biz.location_lat, lng: biz.location_lng } : null;
     onCategoryChange();
@@ -823,7 +823,6 @@
       offers_pickup:    document.getElementById('bizOffersPickup').checked,
       reservations_enabled: document.getElementById('bizReservationsEnabled').checked,
       delivery_fee:     parseFloat(document.getElementById('bizDeliveryFee').value)||0,
-      pickup_fee:       parseFloat(document.getElementById('bizPickupFee').value)||0,
       location_lat:     bizPin ? bizPin.lat : null,
       location_lng:     bizPin ? bizPin.lng : null,
       location_note:    document.getElementById('bizLocationNote').value.trim()||null,
@@ -855,7 +854,8 @@
     btn.disabled=false; document.getElementById('bizSaveSpinner').style.display='none';
 
     if (error) { toast('Error saving: '+error.message,'error'); console.error(error); return; }
-    toast(editingBizId?'Business updated ✓':'Business added ✓','success');
+    const feesOk = await saveBizZoneFees(savedId);
+    toast(feesOk ? (editingBizId?'Business updated ✓':'Business added ✓') : 'Business saved, but the delivery prices could not be saved','success');
     closeModal('bizModal');
     loadBusinesses();
     loadOverview();
@@ -1339,6 +1339,50 @@
       document.head.appendChild(js);
     });
     return leafletReady;
+  }
+
+  // ── THIS BUSINESS'S OWN DELIVERY PRICES PER AREA ──
+  function renderBizZoneFees(existing) {
+    const box = document.getElementById('bizZoneFees');
+    if (!box) return;
+    if (!allZones.length) { box.innerHTML = '<div style="font-size:12px;color:var(--muted);">No delivery zones yet. Add them under Delivery zones first.</div>'; return; }
+    box.innerHTML = allZones.map(z => {
+      const v = existing[String(z.id)];
+      return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);">' +
+        '<div style="flex:1;font-size:13px;font-weight:600;">' + escapeHtml(z.name) + (z.is_active ? '' : ' <span style="color:var(--muted);font-weight:400;">(off)</span>') +
+          '<div style="font-size:11px;color:var(--muted);font-weight:400;">Normal price ₦' + Number(z.delivery_fee).toLocaleString() + '</div></div>' +
+        '<input class="form-input" type="number" min="0" step="50" data-zone="' + z.id + '" placeholder="Normal" value="' + (v != null ? v : '') + '" style="width:120px;">' +
+        '</div>';
+    }).join('');
+  }
+
+  async function loadBizZoneFees(bizId) {
+    renderBizZoneFees({});
+    const { data } = await sb.from('vendor_zone_fees').select('zone_id, delivery_fee').eq('business_id', bizId);
+    const map = {};
+    (data || []).forEach(r => { map[String(r.zone_id)] = r.delivery_fee; });
+    renderBizZoneFees(map);
+  }
+
+  // Saves the boxes: filled box = own price, empty box = back to the normal price
+  async function saveBizZoneFees(bizId) {
+    const inputs = Array.from(document.querySelectorAll('#bizZoneFees input[data-zone]'));
+    if (!inputs.length || !bizId) return true;
+    const rows = [], clear = [];
+    inputs.forEach(i => {
+      const raw = i.value.trim();
+      if (raw === '') clear.push(i.dataset.zone);
+      else rows.push({ business_id: bizId, zone_id: i.dataset.zone, delivery_fee: Math.max(0, Number(raw) || 0) });
+    });
+    if (rows.length) {
+      const { error } = await sb.from('vendor_zone_fees').upsert(rows, { onConflict: 'business_id,zone_id' });
+      if (error) { console.error(error); return false; }
+    }
+    if (clear.length) {
+      const { error } = await sb.from('vendor_zone_fees').delete().eq('business_id', bizId).in('zone_id', clear);
+      if (error) { console.error(error); return false; }
+    }
+    return true;
   }
 
   // ── VENDOR LOCATION PIN (inside the business window) ──
